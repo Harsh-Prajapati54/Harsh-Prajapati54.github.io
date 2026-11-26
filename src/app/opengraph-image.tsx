@@ -1,0 +1,190 @@
+import { ImageResponse } from "next/og";
+import { portfolioData } from "@/data/portfolio";
+
+export const alt = `${portfolioData.profile.name} — AI/ML Engineer & Deep Learning Researcher`;
+
+export const size = {
+  width: 1200,
+  height: 630,
+};
+
+export const contentType = "image/png";
+
+const BG = "#0F1110";
+const INK = "#F4EFE6";
+const ACCENT = "#FF7A1A";
+
+/**
+ * Generates the Open Graph social preview card strictly using the 3-colour
+ * dark mode palette (#0F1110 background, #F4EFE6 text/tints, #FF7A1A accent).
+ */
+export default function Image() {
+  const keyStats = [
+    { value: "0.851", label: "NIH Macro AUROC" },
+    { value: "112,120", label: "Clinical X-Rays" },
+    { value: "0.760", label: "STS Spearman" },
+  ];
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          backgroundColor: BG,
+          color: INK,
+          padding: "56px 64px",
+          border: "1px solid rgba(244, 239, 230, 0.14)",
+          fontFamily: "sans-serif",
+        }}
+      >
+        {/* Top Row: Monogram & Domain Label */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div
+              style={{
+                width: "48px",
+                height: "48px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "10px",
+                border: "1px solid rgba(255, 122, 26, 0.55)",
+                backgroundColor: "rgba(255, 122, 26, 0.14)",
+                color: ACCENT,
+                fontSize: "20px",
+                fontWeight: 700,
+              }}
+            >
+              {portfolioData.profile.monogram}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontSize: "22px", fontWeight: 600, color: INK }}>
+                {portfolioData.profile.name}
+              </span>
+              <span
+                style={{
+                  fontSize: "15px",
+                  color: "rgba(244, 239, 230, 0.7)",
+                }}
+              >
+                {portfolioData.profile.eyebrowBadge}
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "8px 16px",
+              borderRadius: "999px",
+              border: "1px solid rgba(244, 239, 230, 0.2)",
+              backgroundColor: "rgba(244, 239, 230, 0.05)",
+              fontSize: "14px",
+              color: "rgba(244, 239, 230, 0.85)",
+            }}
+          >
+            First-Principles PyTorch Systems
+          </div>
+        </div>
+
+        {/* Center Headline */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "18px",
+            maxWidth: "960px",
+          }}
+        >
+          <div
+            style={{
+              width: "64px",
+              height: "4px",
+              borderRadius: "2px",
+              backgroundColor: ACCENT,
+            }}
+          />
+          <div
+            style={{
+              fontSize: "54px",
+              lineHeight: 1.12,
+              fontWeight: 600,
+              color: INK,
+            }}
+          >
+            {`${portfolioData.profile.heroHeadlineLead} ${portfolioData.profile.heroHeadlineEmphasis}`}
+          </div>
+          <div
+            style={{
+              fontSize: "22px",
+              lineHeight: 1.45,
+              color: "rgba(244, 239, 230, 0.74)",
+            }}
+          >
+            Custom GPT pretraining pipelines, multi-label clinical vision, and
+            hybrid RAG architectures engineered from scratch.
+          </div>
+        </div>
+
+        {/* Bottom Metric Strip */}
+        <div
+          style={{
+            display: "flex",
+            borderRadius: "14px",
+            border: "1px solid rgba(244, 239, 230, 0.16)",
+            backgroundColor: "rgba(244, 239, 230, 0.035)",
+          }}
+        >
+          {keyStats.map((stat, idx) => (
+            <div
+              key={stat.label}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                padding: "20px 26px",
+                borderLeft:
+                  idx > 0 ? "1px solid rgba(244, 239, 230, 0.14)" : "none",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "34px",
+                  fontWeight: 700,
+                  color: ACCENT,
+                }}
+              >
+                {stat.value}
+              </span>
+              <span
+                style={{
+                  marginTop: "6px",
+                  fontSize: "14px",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: "rgba(244, 239, 230, 0.74)",
+                }}
+              >
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    {
+      ...size,
+    }
+  );
+}
