@@ -10,6 +10,7 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Info } from "lucide-react";
+import { MOTION_TRANSITION } from "@/lib/motion-tokens";
 
 interface ToastState {
   id: number;
@@ -56,10 +57,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           {toast ? (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 12, scale: 0.97 }}
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.97 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              transition={MOTION_TRANSITION.fast}
+              style={{ transformOrigin: "bottom right" }}
               className="pointer-events-auto flex items-center gap-2.5 rounded-lg border border-border-strong bg-popover px-4 py-2.5 text-xs font-medium text-popover-foreground shadow-lg"
             >
               {toast.tone === "success" ? (

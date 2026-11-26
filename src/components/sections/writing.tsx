@@ -28,7 +28,7 @@ export function Writing() {
           <SmartLink
             href={writing.profileUrl}
             placeholderNote="Set your Hashnode profile URL in src/data/portfolio.ts ([INSERT_HASHNODE_URL])"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-accent/45 bg-accent-tint px-4 py-2 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground sm:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-accent/45 bg-accent-tint px-4 py-2 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground sm:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <BookMarked className="size-3.5" />
             <span>Hashnode Publication</span>
@@ -42,7 +42,7 @@ export function Writing() {
               key={article.id}
               href={article.url}
               placeholderNote={`Set ${article.url} in src/data/portfolio.ts once published on Hashnode`}
-              className="group block w-full text-left transition-colors hover:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="interactive-quiet group block w-full text-left hover:bg-card-elevated focus-visible:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <article className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7">
                 <div className="max-w-3xl">
@@ -60,7 +60,7 @@ export function Writing() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl leading-snug text-foreground transition-colors group-hover:text-accent sm:text-2xl">
+                  <h3 className="interactive-quiet font-serif text-xl leading-snug text-foreground group-hover:text-accent group-focus-visible:text-accent sm:text-2xl">
                     {article.title}
                   </h3>
 
@@ -69,9 +69,9 @@ export function Writing() {
                   </p>
                 </div>
 
-                <div className="inline-flex shrink-0 items-center gap-1.5 self-start font-mono text-xs font-semibold text-accent sm:self-center">
+                <div className="interactive-quiet inline-flex shrink-0 items-center gap-1.5 self-start font-mono text-xs font-semibold text-accent underline-offset-4 group-hover:underline group-focus-visible:underline sm:self-center">
                   <span>Read note</span>
-                  <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="size-4" />
                 </div>
               </article>
             </SmartLink>

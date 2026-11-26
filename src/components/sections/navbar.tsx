@@ -87,12 +87,12 @@ export function Navbar() {
         <a
           href="#top"
           onClick={() => setActiveHref("")}
-          className="group inline-flex items-center gap-2.5 rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="interactive-quiet group inline-flex items-center gap-2.5 rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="inline-flex size-7 items-center justify-center rounded-md border border-border-strong bg-card font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+          <span className="interactive-quiet inline-flex size-7 items-center justify-center rounded-md border border-border-strong bg-card font-mono text-xs font-semibold text-foreground group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-accent-foreground">
             {portfolioData.profile.monogram}
           </span>
-          <span className="font-mono text-sm font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
+          <span className="interactive-quiet font-mono text-sm font-medium tracking-tight text-foreground group-hover:text-accent group-focus-visible:text-accent">
             {portfolioData.profile.name}
           </span>
         </a>
@@ -111,10 +111,10 @@ export function Navbar() {
                 onClick={() => setActiveHref(item.href)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "interactive-quiet relative rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isActive
                     ? "bg-accent-tint text-accent font-semibold"
-                    : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.05] focus-visible:text-foreground"
                 )}
               >
                 {item.label}
@@ -134,7 +134,7 @@ export function Navbar() {
           <SmartLink
             href={portfolioData.links.resumePdf}
             placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
-            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-accent bg-accent px-3.5 py-1.5 font-mono text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet hidden sm:inline-flex items-center gap-1 rounded-full border border-accent bg-accent px-3.5 py-1.5 font-mono text-xs font-semibold text-accent-foreground hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>Resume</span>
             <ArrowUpRight className="size-3.5" />
@@ -145,7 +145,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-accent transition-colors hover:border-accent/60 hover:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <GitHubIcon className="size-4" />
           </a>
@@ -158,7 +158,7 @@ export function Navbar() {
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-border-strong hover:bg-card-elevated md:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="interactive-quiet inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:border-border-strong hover:bg-card-elevated focus-visible:border-border-strong focus-visible:bg-card-elevated md:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Menu className="size-4" />
               </button>
@@ -188,10 +188,10 @@ export function Navbar() {
                         setMobileOpen(false);
                       }}
                       className={cn(
-                        "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "interactive-quiet rounded-lg px-3 py-2.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isActive
                           ? "border border-accent/40 bg-accent-tint font-semibold text-accent"
-                          : "text-foreground/85 hover:bg-foreground/[0.05] hover:text-foreground"
+                          : "text-foreground/85 hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.05] focus-visible:text-foreground"
                       )}
                     >
                       {item.label}
@@ -208,7 +208,7 @@ export function Navbar() {
                 <SmartLink
                   href={portfolioData.links.resumePdf}
                   placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="interactive-quiet inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-accent-foreground hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>Resume</span>
                   <ArrowUpRight className="size-3.5" />
@@ -218,7 +218,7 @@ export function Navbar() {
                   href={portfolioData.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 font-mono text-xs font-medium text-accent transition-colors hover:border-accent/60 hover:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="interactive-quiet inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <GitHubIcon className="size-3.5" />
                   <span>GitHub</span>

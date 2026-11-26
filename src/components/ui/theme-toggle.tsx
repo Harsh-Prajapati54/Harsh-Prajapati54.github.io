@@ -28,8 +28,10 @@ export function ThemeToggle({
       aria-label={nextLabel}
       title={nextLabel}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card text-foreground/80 transition-colors hover:border-border-strong hover:bg-card-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
-        showLabel ? "h-10 w-full rounded-lg px-4 font-mono text-xs font-medium" : "size-9",
+        "interactive-quiet inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card text-foreground/80 hover:border-border-strong hover:bg-card-elevated hover:text-foreground focus-visible:border-border-strong focus-visible:bg-card-elevated focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+        showLabel
+          ? "h-10 w-full rounded-lg px-4 font-mono text-xs font-medium"
+          : "size-9",
         className
       )}
     >

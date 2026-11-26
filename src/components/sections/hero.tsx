@@ -1,48 +1,20 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
 import { NumberTicker } from "@/components/motion/number-ticker";
+import { HeroSignatureTagline } from "@/components/motion/hero-signature-tagline";
 
 /**
- * Above-the-fold Hero with GSAP kinetic line reveal, concise positioning,
- * primary CTAs, and monospace benchmark metric strip.
+ * Above-the-fold Hero: main heading & benchmark strip are visible from first
+ * paint for zero LCP delay; only the tagline runs the one-time causal-arc
+ * signature animation.
  */
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll("[data-hero-animate]"), {
-        y: 16,
-        opacity: 0,
-        duration: 0.48,
-        stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="top"
-      ref={heroRef}
       className="relative overflow-hidden border-b border-border bg-background"
     >
       {/* Restrained architectural grid derived solely from text opacity tint */}
@@ -53,7 +25,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
         {/* Eyebrow Badge */}
-        <div data-hero-animate className="mb-6">
+        <div className="mb-6">
           <Badge
             variant="default"
             className="rounded-full border-border bg-card px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-foreground/85"
@@ -63,39 +35,25 @@ export function Hero() {
           </Badge>
         </div>
 
-        {/* Kinetic Headline */}
+        {/* Main Heading — visible immediately at first paint (LCP) */}
         <h1 className="max-w-4xl font-serif text-[2.5rem] leading-[1.06] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-          <span className="block overflow-hidden">
-            <span data-hero-animate className="block">
-              {portfolioData.profile.heroHeadlineLead}
-            </span>
-          </span>
-          <span className="block overflow-hidden">
-            <span
-              data-hero-animate
-              className="block italic text-foreground/85"
-            >
-              {portfolioData.profile.heroHeadlineEmphasis}
-            </span>
+          <span className="block">{portfolioData.profile.heroHeadlineLead}</span>
+          <span className="block italic text-foreground/85">
+            {portfolioData.profile.heroHeadlineEmphasis}
           </span>
         </h1>
 
-        {/* Subheadline */}
-        <p
-          data-hero-animate
-          className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-        >
-          {portfolioData.profile.heroSubheadline}
-        </p>
+        {/* Tagline — one-time causal-arc token signature animation */}
+        <HeroSignatureTagline
+          text={portfolioData.profile.heroSubheadline}
+          className="mt-6 max-w-2xl"
+        />
 
         {/* Primary CTAs */}
-        <div
-          data-hero-animate
-          className="mt-8 flex flex-wrap items-center gap-3"
-        >
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#work"
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-xs hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>Explore Projects</span>
             <ArrowDownRight className="size-4" />
@@ -105,7 +63,7 @@ export function Hero() {
             href={portfolioData.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium text-accent transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <GitHubIcon className="size-4" />
             <span>View GitHub</span>
@@ -115,7 +73,7 @@ export function Hero() {
           <SmartLink
             href={portfolioData.links.resumePdf}
             placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-5 text-sm font-medium text-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-5 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <FileText className="size-4" />
             <span>Download CV</span>
@@ -123,10 +81,7 @@ export function Hero() {
         </div>
 
         {/* Compact Monospace Metric Strip */}
-        <div
-          data-hero-animate
-          className="mt-12 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-xs sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-xs sm:grid-cols-2 lg:grid-cols-4">
           {portfolioData.heroMetrics.map((metric, idx) => (
             <div
               key={metric.id}

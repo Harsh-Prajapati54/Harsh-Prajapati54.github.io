@@ -7,9 +7,8 @@ interface MetricChartProps {
 }
 
 /**
- * 3-colour horizontal benchmark chart that differentiates series strictly via
- * accent highlight, solid fill, outline, and dashed border treatments without
- * introducing extra colours.
+ * 3-colour horizontal benchmark chart using GPU-only `transform: scaleX(...)`
+ * and strict solid/outline/dashed/accent differentiation.
  */
 export function MetricChart({ chart, className }: MetricChartProps) {
   const baselinePct =
@@ -35,10 +34,7 @@ export function MetricChart({ chart, className }: MetricChartProps) {
 
       <div className="relative space-y-3">
         {chart.items.map((item) => {
-          const widthPct = Math.min(
-            100,
-            Math.max(0, (item.value / chart.max) * 100)
-          );
+          const ratio = Math.min(1, Math.max(0, item.value / chart.max));
 
           const barStyle =
             item.variant === "accent"
@@ -65,19 +61,25 @@ export function MetricChart({ chart, className }: MetricChartProps) {
                 {baselinePct !== null ? (
                   <div
                     aria-hidden="true"
-                    style={{ left: `${baselinePct}%` }}
-                    className="absolute inset-y-0 z-10 border-l border-dashed border-foreground/45"
-                  />
+                    style={{
+                      transform: `translateX(${baselinePct}%)`,
+                    }}
+                    className="pointer-events-none absolute inset-0 z-10"
+                  >
+                    <div className="h-full w-px border-l border-dashed border-foreground/50" />
+                  </div>
                 ) : null}
 
                 <div
                   role="img"
                   aria-label={`${item.label}: ${item.value.toFixed(3)} ${chart.unit}`}
-                  style={{ width: `${widthPct}%` }}
-                  className={cn(
-                    "h-full rounded-xs border transition-[width] duration-300",
-                    barStyle
-                  )}
+                  style={{
+                    transform: `scaleX(${ratio})`,
+                    transformOrigin: "left center",
+                    transition:
+                      "transform var(--motion-duration-base) var(--motion-ease-out)",
+                  }}
+                  className={cn("h-full w-full rounded-xs border", barStyle)}
                 />
               </div>
 

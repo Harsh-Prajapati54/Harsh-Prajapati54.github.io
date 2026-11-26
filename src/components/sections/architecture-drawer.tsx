@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, Cpu, Layers, CheckCircle2 } from "lucide-react";
 import type { FlagshipProject } from "@/data/portfolio";
 import {
@@ -12,39 +13,116 @@ import {
 } from "@/components/ui/sheet";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { MetricChart } from "@/components/ui/metric-chart";
+import { DemoFallback } from "@/components/demos/demo-fallback";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SmartLink } from "@/components/ui/smart-link";
 
+export type DrawerTabId = "pipeline" | "decisions" | "benchmarks" | "demo";
+
+const LazyDualListMergeDemo = dynamic(
+  () =>
+    import("@/components/demos/dual-list-merge-demo").then(
+      (mod) => mod.DualListMergeDemo
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <DemoFallback
+        title="Dual-List Merge & Rerank Simulation"
+        summary="Hybrid Qdrant + Docling list fusion, FlashRank secondary reorder, and cited answer streaming."
+      />
+    ),
+  }
+);
+
+const LazySplitImageScrubberDemo = dynamic(
+  () =>
+    import("@/components/demos/split-image-scrubber-demo").then(
+      (mod) => mod.SplitImageScrubberDemo
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <DemoFallback
+        title="Grad-CAM Overlay Scrubber & Calibrated Bars"
+        summary="Interactive split-handle radiograph overlay comparison with per-class threshold ticks."
+      />
+    ),
+  }
+);
+
+const LazyProbabilityBarChartDemo = dynamic(
+  () =>
+    import("@/components/demos/probability-bar-chart-demo").then(
+      (mod) => mod.ProbabilityBarChartDemo
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <DemoFallback
+        title="Autoregressive Temperature Softmax Plot"
+        summary="Live temperature slider reshaping token probabilities; click any bar to append tokens."
+      />
+    ),
+  }
+);
+
+const DEMO_PROJECT_IDS = new Set([
+  "ask-my-paper",
+  "med-x",
+  "gpt-from-scratch",
+]);
+
 interface ArchitectureDrawerProps {
   project: FlagshipProject | null;
   open: boolean;
+  initialTab?: DrawerTabId;
+  useViewTransition?: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 /**
- * Slide-over Architecture Deep-Dive drawer with Radix accessibility (`Esc`,
- * backdrop click, focus trap), spring animation, and interactive spec tabs.
+ * Slide-over Architecture Deep-Dive drawer supporting View Transitions API
+ * shared-element morphing, keyboard Esc/focus restoration, and lazy demos.
  */
 export function ArchitectureDrawer({
   project,
   open,
+  initialTab = "pipeline",
+  useViewTransition = false,
   onOpenChange,
 }: ArchitectureDrawerProps) {
+  const tabScopeKey = `${project?.id ?? "none"}:${initialTab}:${open ? "1" : "0"}`;
+  const [tabSelection, setTabSelection] = useState<{
+    scope: string;
+    tab: DrawerTabId;
+  } | null>(null);
+
+  const activeTab =
+    tabSelection?.scope === tabScopeKey ? tabSelection.tab : initialTab;
+
+  const hasDemo = project ? DEMO_PROJECT_IDS.has(project.id) : false;
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
+        disableAnimation={useViewTransition}
+        onCloseAutoFocus={(event) => {
+          if (useViewTransition) {
+            event.preventDefault();
+          }
+        }}
+        style={
+          open && useViewTransition
+            ? { viewTransitionName: "flagship-detail-card" }
+            : undefined
+        }
         className="w-full max-w-2xl overflow-y-auto bg-background p-0 sm:max-w-2xl"
       >
         {project ? (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ type: "spring", stiffness: 360, damping: 34 }}
-            className="flex min-h-full flex-col"
-          >
+          <div className="flex min-h-full flex-col">
             {/* Header Block */}
             <div className="border-b border-border bg-card px-6 pb-6 pt-7 sm:px-8">
               <SheetHeader className="pr-10">
@@ -76,22 +154,34 @@ export function ArchitectureDrawer({
 
             {/* Body Tabs */}
             <div className="flex-1 px-6 py-6 sm:px-8">
-              <Tabs defaultValue="pipeline" className="w-full">
+              <Tabs
+                value={activeTab}
+                onValueChange={(v) =>
+                  setTabSelection({
+                    scope: tabScopeKey,
+                    tab: v as DrawerTabId,
+                  })
+                }
+                className="w-full"
+              >
                 <TabsList className="w-full justify-start overflow-x-auto">
                   <TabsTrigger value="pipeline">System Pipeline</TabsTrigger>
                   <TabsTrigger value="decisions">
                     Engineering Decisions
                   </TabsTrigger>
                   <TabsTrigger value="benchmarks">
-                    Benchmarks & Specs
+                    Benchmarks &amp; Specs
                   </TabsTrigger>
+                  {hasDemo ? (
+                    <TabsTrigger value="demo">Interactive Demo</TabsTrigger>
+                  ) : null}
                 </TabsList>
 
                 <TabsContent value="pipeline" className="mt-5 space-y-3">
                   {project.deepDive.pipeline.map((step, idx) => (
                     <div
                       key={step.stage}
-                      className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-border-strong"
+                      className="rounded-xl border border-border bg-card p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -157,6 +247,18 @@ export function ArchitectureDrawer({
                     <MetricChart chart={project.deepDive.chart} />
                   ) : null}
                 </TabsContent>
+
+                {hasDemo ? (
+                  <TabsContent value="demo" className="mt-5">
+                    {project.id === "ask-my-paper" ? (
+                      <LazyDualListMergeDemo />
+                    ) : project.id === "med-x" ? (
+                      <LazySplitImageScrubberDemo />
+                    ) : project.id === "gpt-from-scratch" ? (
+                      <LazyProbabilityBarChartDemo />
+                    ) : null}
+                  </TabsContent>
+                ) : null}
               </Tabs>
 
               <Separator className="my-6" />
@@ -164,7 +266,7 @@ export function ArchitectureDrawer({
               {/* Stack Pills */}
               <div>
                 <div className="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  Stack & Components
+                  Stack &amp; Components
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
@@ -189,7 +291,7 @@ export function ArchitectureDrawer({
                       key={link.label}
                       href={link.url}
                       placeholderNote={`Set ${link.url} in src/data/portfolio.ts`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-accent/45 bg-accent-tint px-3.5 py-2 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="interactive-quiet inline-flex items-center gap-1.5 rounded-lg border border-accent/45 bg-accent-tint px-3.5 py-2 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight className="size-3.5" />
@@ -199,13 +301,13 @@ export function ArchitectureDrawer({
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
-                  className="font-mono text-xs text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+                  className="interactive-quiet font-mono text-xs text-muted-foreground hover:text-foreground focus-visible:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                 >
                   Press Esc to close
                 </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         ) : null}
       </SheetContent>
     </Sheet>

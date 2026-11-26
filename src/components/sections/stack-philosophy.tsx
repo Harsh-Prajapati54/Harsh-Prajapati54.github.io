@@ -2,6 +2,7 @@ import { BookOpen, Terminal } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { BentoCard } from "@/components/motion/bento-card";
 import { SectionHeader } from "@/components/sections/section-header";
+import { VerificationTraceTrigger } from "@/components/sections/verification-trace-trigger";
 
 /**
  * Two-column Bento split detailing the grouped AI/ML stack and
@@ -22,7 +23,7 @@ export function StackPhilosophy() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Bento Card — Core Stack */}
-          <BentoCard className="lg:col-span-7" delay={0.02}>
+          <BentoCard className="lg:col-span-7">
             <div className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
@@ -45,7 +46,7 @@ export function StackPhilosophy() {
                         {group.items.map((item) => (
                           <span
                             key={item}
-                            className="rounded-lg border border-border bg-background/70 px-3 py-1.5 font-mono text-xs text-foreground/90 transition-colors hover:border-border-strong hover:bg-foreground/[0.06]"
+                            className="rounded-lg border border-border bg-background/70 px-3 py-1.5 font-mono text-xs text-foreground/90"
                           >
                             {item}
                           </span>
@@ -59,7 +60,7 @@ export function StackPhilosophy() {
           </BentoCard>
 
           {/* Right Bento Card — How I Engineer */}
-          <BentoCard className="lg:col-span-5" delay={0.06}>
+          <BentoCard className="lg:col-span-5">
             <div className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
@@ -105,6 +106,8 @@ export function StackPhilosophy() {
                   ))}
                 </ul>
               </div>
+
+              <VerificationTraceTrigger />
             </div>
           </BentoCard>
         </div>

@@ -77,7 +77,7 @@ export function ContactFooter() {
             {emailConfigured ? (
               <a
                 href={`mailto:${email}`}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="size-4" />
                 <span>{email}</span>
@@ -86,7 +86,7 @@ export function ContactFooter() {
               <SmartLink
                 href={email}
                 placeholderNote="Set [INSERT_EMAIL] in src/data/portfolio.ts"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="size-4" />
                 <span>Email</span>
@@ -96,7 +96,7 @@ export function ContactFooter() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-border-strong hover:bg-card-elevated focus-visible:border-border-strong focus-visible:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {copied ? (
                 <>
@@ -115,7 +115,7 @@ export function ContactFooter() {
               href={portfolioData.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent transition-colors hover:border-accent/60 hover:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <GitHubIcon className="size-3.5" />
               <span>GitHub</span>
@@ -125,7 +125,7 @@ export function ContactFooter() {
             <SmartLink
               href={portfolioData.links.linkedin}
               placeholderNote="Set [INSERT_LINKEDIN_URL] in src/data/portfolio.ts"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent transition-colors hover:border-accent/60 hover:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <LinkedInIcon className="size-3.5" />
               <span>LinkedIn</span>
@@ -135,7 +135,7 @@ export function ContactFooter() {
             <SmartLink
               href={portfolioData.links.hashnode}
               placeholderNote="Set [INSERT_HASHNODE_URL] in src/data/portfolio.ts"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent transition-colors hover:border-accent/60 hover:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>Hashnode</span>
               <ArrowUpRight className="size-3.5" />
@@ -144,7 +144,7 @@ export function ContactFooter() {
             <SmartLink
               href={portfolioData.links.resumePdf}
               placeholderNote="Set [INSERT_RESUME_PDF_URL] in src/data/portfolio.ts"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-4 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-4 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FileText className="size-3.5" />
               <span>Resume PDF</span>
