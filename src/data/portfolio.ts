@@ -211,8 +211,8 @@ export const portfolioData: PortfolioData = {
     githubHandle: "@Harsh-Prajapati54",
     linkedin: "https://www.linkedin.com/in/harsh-prajapati-393759296",
     email: "Harshpr674@gmail.com",
-    hashnode: "[INSERT_HASHNODE_URL]",
-    resumePdf: "[INSERT_RESUME_PDF_URL]",
+    hashnode: "https://hashnode.com/@harsh-prajapati",
+    resumePdf: "https://drive.google.com/file/d/1HClP6jauDUfl9Neto_s_iMpUEEgMzgaq/view?usp=drive_link",
   },
   navLinks: [
     { label: "Work", href: "#work" },
@@ -280,7 +280,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "LLM Pretraining Repo",
-          url: "[INSERT_LLM_REPO_URL]",
+          url: "https://github.com/Harsh-Prajapati54/LLM-from-Scratch",
         },
       ],
       deepDive: {
@@ -789,7 +789,7 @@ export const portfolioData: PortfolioData = {
   },
   writing: {
     platformLabel: "Hashnode Technical Notes",
-    profileUrl: "[INSERT_HASHNODE_URL]",
+    profileUrl: "https://hashnode.com/@harsh-prajapati",
     articles: [
       {
         id: "attention-from-scratch",
