@@ -38,7 +38,7 @@ export function VerificationTraceTrigger() {
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
-          className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-accent/45 bg-accent-tint px-3 py-1.5 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {open ? (
             <>

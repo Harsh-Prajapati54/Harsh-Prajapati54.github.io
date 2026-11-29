@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUpRight, Cpu, Layers, CheckCircle2 } from "lucide-react";
-import type { FlagshipProject } from "@/data/portfolio";
+import { portfolioData, type FlagshipProject } from "@/data/portfolio";
 import {
   Sheet,
   SheetContent,
@@ -197,7 +197,7 @@ export function ArchitectureDrawer({
                         <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                           {item.label}
                         </div>
-                        <div className="mt-1.5 font-mono text-base font-semibold text-accent">
+                        <div className="mt-1.5 font-mono text-base font-semibold text-foreground">
                           {item.value}
                         </div>
                         {item.note ? (
@@ -254,7 +254,7 @@ export function ArchitectureDrawer({
                     <SmartLink
                       key={link.label}
                       href={link.url}
-                      className="interactive-quiet inline-flex items-center gap-1.5 rounded-lg border border-accent/45 bg-accent-tint px-3.5 py-2 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="interactive-quiet inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-card px-3.5 py-2 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight className="size-3.5" />
@@ -266,7 +266,7 @@ export function ArchitectureDrawer({
                   onClick={() => onOpenChange(false)}
                   className="interactive-quiet font-mono text-xs text-muted-foreground hover:text-foreground focus-visible:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                 >
-                  Press Esc to close
+                  Close
                 </button>
               </div>
             </div>
@@ -275,4 +275,19 @@ export function ArchitectureDrawer({
       </SheetContent>
     </Sheet>
   );
+}
+
+interface ArchitectureDrawerByIdProps
+  extends Omit<ArchitectureDrawerProps, "project"> {
+  projectId: string;
+}
+
+/** Looks the project up inside this lazy chunk so the grid ships no data. */
+export function ArchitectureDrawerById({
+  projectId,
+  ...rest
+}: ArchitectureDrawerByIdProps) {
+  const project =
+    portfolioData.flagshipProjects.find((item) => item.id === projectId) ?? null;
+  return <ArchitectureDrawer project={project} {...rest} />;
 }

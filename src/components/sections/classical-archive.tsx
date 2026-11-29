@@ -25,7 +25,7 @@ export function ClassicalArchive() {
             href={classicalArchive.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-quiet inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-border bg-card px-4 py-2 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint sm:self-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-border bg-card px-4 py-2 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent sm:self-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <FolderGit2 className="size-3.5" />
             <span>ML-Projects Archive</span>

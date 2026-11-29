@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
-import { MOTION_CSS_EASING, MOTION_DURATION_MS } from "@/lib/motion-tokens";
+import { DUR_MS, EASE_CSS } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 
 interface PathologyMetric {
@@ -179,14 +179,14 @@ export function SplitImageScrubberDemo() {
           className="absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          <rect width="320" height="180" fill="var(--palette-bg)" />
+          <rect width="320" height="180" fill="var(--night)" />
           {/* Spine & Clavicles */}
           <line
             x1="160"
             y1="14"
             x2="160"
             y2="166"
-            stroke="var(--palette-ink)"
+            stroke="var(--frost)"
             strokeOpacity="0.22"
             strokeWidth="6"
             strokeDasharray="6 4"
@@ -194,24 +194,24 @@ export function SplitImageScrubberDemo() {
           <path
             d="M 88 42 Q 124 34 156 44 M 232 42 Q 196 34 164 44"
             fill="none"
-            stroke="var(--palette-ink)"
+            stroke="var(--frost)"
             strokeOpacity="0.32"
             strokeWidth="2.2"
           />
           {/* Left & Right Lung Fields */}
           <path
             d="M 148 36 C 110 38, 72 72, 74 134 C 96 144, 134 140, 148 128 Z"
-            fill="var(--palette-ink)"
+            fill="var(--frost)"
             fillOpacity="0.06"
-            stroke="var(--palette-ink)"
+            stroke="var(--frost)"
             strokeOpacity="0.35"
             strokeWidth="1.4"
           />
           <path
             d="M 172 36 C 210 38, 248 72, 246 134 C 224 144, 186 140, 172 128 Z"
-            fill="var(--palette-ink)"
+            fill="var(--frost)"
             fillOpacity="0.06"
-            stroke="var(--palette-ink)"
+            stroke="var(--frost)"
             strokeOpacity="0.35"
             strokeWidth="1.4"
           />
@@ -221,7 +221,7 @@ export function SplitImageScrubberDemo() {
               key={y}
               d={`M 82 ${y} Q 120 ${y - 7} 146 ${y + 3} M 238 ${y} Q 200 ${y - 7} 174 ${y + 3}`}
               fill="none"
-              stroke="var(--palette-ink)"
+              stroke="var(--frost)"
               strokeOpacity="0.16"
               strokeWidth="1.2"
             />
@@ -232,9 +232,9 @@ export function SplitImageScrubberDemo() {
             cy="108"
             rx="24"
             ry="28"
-            fill="var(--palette-ink)"
+            fill="var(--frost)"
             fillOpacity="0.12"
-            stroke="var(--palette-ink)"
+            stroke="var(--frost)"
             strokeOpacity="0.3"
             strokeWidth="1.2"
           />
@@ -253,17 +253,17 @@ export function SplitImageScrubberDemo() {
               <radialGradient id="gradcam-accent" cx="50%" cy="50%" r="50%">
                 <stop
                   offset="0%"
-                  stopColor="var(--palette-accent)"
+                  stopColor="var(--amber)"
                   stopOpacity="0.9"
                 />
                 <stop
                   offset="55%"
-                  stopColor="var(--palette-accent)"
+                  stopColor="var(--amber)"
                   stopOpacity="0.4"
                 />
                 <stop
                   offset="100%"
-                  stopColor="var(--palette-accent)"
+                  stopColor="var(--amber)"
                   stopOpacity="0"
                 />
               </radialGradient>
@@ -284,7 +284,7 @@ export function SplitImageScrubberDemo() {
                   rx={spot.rx * 0.65}
                   ry={spot.ry * 0.65}
                   fill="none"
-                  stroke="var(--palette-accent)"
+                  stroke="var(--amber)"
                   strokeOpacity="0.7"
                   strokeDasharray="3 2"
                   strokeWidth="1"
@@ -346,7 +346,7 @@ export function SplitImageScrubberDemo() {
                   style={{
                     transform: `scaleX(${metric.score})`,
                     transformOrigin: "left center",
-                    transition: `transform ${MOTION_DURATION_MS.base}ms ${MOTION_CSS_EASING.out}`,
+                    transition: `transform ${DUR_MS.base}ms ${EASE_CSS.out}`,
                   }}
                   className={cn(
                     "h-full w-full",
@@ -358,7 +358,7 @@ export function SplitImageScrubberDemo() {
                   aria-hidden="true"
                   style={{
                     left: `${metric.threshold * 100}%`,
-                    transition: `left ${MOTION_DURATION_MS.base}ms ${MOTION_CSS_EASING.out}`,
+                    transition: `left ${DUR_MS.base}ms ${EASE_CSS.out}`,
                   }}
                   className="pointer-events-none absolute inset-y-0 w-0.5 bg-foreground"
                 />

@@ -14,7 +14,7 @@ const badgeVariants = cva(
         subtle:
           "border-border bg-card text-muted-foreground",
         accent:
-          "border-accent/45 bg-accent-tint text-accent",
+          "border-border-strong bg-card text-foreground",
       },
     },
     defaultVariants: {
@@ -57,12 +57,12 @@ const STATUS_META: Record<
   },
   "in-progress": {
     label: "In progress",
-    classes: "border-solid border-accent/60 bg-accent-tint text-accent",
+    classes: "border-solid border-accent/60 bg-accent-tint text-foreground",
     indicatorClass: "bg-accent",
   },
   open: {
     label: "Open",
-    classes: "border-solid border-accent/60 bg-accent-tint text-accent",
+    classes: "border-solid border-accent/60 bg-accent-tint text-foreground",
     indicatorClass: "bg-accent",
   },
   planned: {

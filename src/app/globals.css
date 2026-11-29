@@ -30,40 +30,53 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/*
+ * Palette: exactly three colours. Every other value is one of these, or a tint
+ * made by opacity or by mixing two of them. No shadows, blur or gradients.
+ *   Night Lab     #0B1B2B  base, ~60%
+ *   Frost         #E9EEF2  text, lines, diagrams, ~30%
+ *   Signal Amber  #FFB020  only what moves, is active or is being measured
+ * Contrast on Night Lab: Frost 14.9:1, Amber 9.5:1, Frost 70% 7.8:1 (floor for text).
+ *
+ * Motion tokens: three curves and three durations, shared with GSAP via
+ * src/lib/motion/tokens.ts. No default "ease" or "linear".
+ */
 :root {
   color-scheme: dark;
   --radius: 0.75rem;
-  --palette-bg: #0F1110;
-  --palette-ink: #F4EFE6;
-  --palette-accent: #FF7A1A;
 
-  --motion-duration-fast: 150ms;
-  --motion-duration-base: 220ms;
-  --motion-duration-slow: 360ms;
-  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --night: #0b1b2b;
+  --frost: #e9eef2;
+  --amber: #ffb020;
 
-  --background: var(--palette-bg);
-  --foreground: var(--palette-ink);
-  --card: color-mix(in srgb, var(--palette-ink) 3.5%, var(--palette-bg));
-  --card-elevated: color-mix(in srgb, var(--palette-ink) 6.5%, var(--palette-bg));
-  --card-foreground: var(--palette-ink);
-  --popover: color-mix(in srgb, var(--palette-ink) 5%, var(--palette-bg));
-  --popover-foreground: var(--palette-ink);
-  --primary: var(--palette-accent);
-  --primary-foreground: var(--palette-bg);
-  --secondary: color-mix(in srgb, var(--palette-ink) 6%, var(--palette-bg));
-  --secondary-foreground: var(--palette-ink);
-  --muted: color-mix(in srgb, var(--palette-ink) 6%, var(--palette-bg));
-  --muted-foreground: color-mix(in srgb, var(--palette-ink) 72%, transparent);
-  --accent: var(--palette-accent);
-  --accent-foreground: var(--palette-bg);
-  --accent-tint: color-mix(in srgb, var(--palette-accent) 14%, transparent);
-  --border: color-mix(in srgb, var(--palette-ink) 14%, transparent);
-  --border-strong: color-mix(in srgb, var(--palette-ink) 28%, transparent);
-  --input: color-mix(in srgb, var(--palette-ink) 16%, transparent);
-  --ring: var(--palette-accent);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-draw: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 520ms;
+
+  --background: var(--night);
+  --foreground: var(--frost);
+  --card: color-mix(in srgb, var(--frost) 4%, var(--night));
+  --card-elevated: color-mix(in srgb, var(--frost) 7%, var(--night));
+  --card-foreground: var(--frost);
+  --popover: color-mix(in srgb, var(--frost) 6%, var(--night));
+  --popover-foreground: var(--frost);
+  --primary: var(--frost);
+  --primary-foreground: var(--night);
+  --secondary: color-mix(in srgb, var(--frost) 7%, var(--night));
+  --secondary-foreground: var(--frost);
+  --muted: color-mix(in srgb, var(--frost) 7%, var(--night));
+  /* secondary text: 78% Frost (9.3:1 on base); never below 70% for text */
+  --muted-foreground: color-mix(in srgb, var(--frost) 78%, var(--night));
+  --accent: var(--amber);
+  --accent-foreground: var(--night);
+  --accent-tint: color-mix(in srgb, var(--amber) 14%, var(--night));
+  --border: color-mix(in srgb, var(--frost) 14%, transparent);
+  --border-strong: color-mix(in srgb, var(--frost) 28%, transparent);
+  --input: color-mix(in srgb, var(--frost) 16%, transparent);
+  --ring: var(--amber);
 }
 
 @layer base {
@@ -97,15 +110,11 @@
   }
 }
 
-/* Quiet interactive baseline: 150ms ease-out colour/border response across hover, active tap, and focus */
+/* Quiet interactive baseline: colour and border feedback on hover, focus and press */
 .interactive-quiet {
   transition-property: color, background-color, border-color, opacity, text-decoration-color;
-  transition-duration: var(--motion-duration-fast);
-  transition-timing-function: var(--motion-ease-out);
-}
-
-.interactive-quiet:active {
-  opacity: 0.88;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
 }
 
 /* Subtle editorial architectural grid derived solely from text opacity tint */
@@ -113,19 +122,48 @@
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--palette-ink) 8%, transparent) 1px,
+      color-mix(in srgb, var(--frost) 7%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--palette-ink) 8%, transparent) 1px,
+      color-mix(in srgb, var(--frost) 7%, transparent) 1px,
       transparent 1px
     );
   background-size: 48px 48px;
 }
 
+/* Nav indicator: glides between links (state transition), jumps on first placement */
+.nav-indicator[data-glide="true"] {
+  transition:
+    transform var(--dur-base) var(--ease-in-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Lenis (desktop only; removed for touch and reduced motion) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .nav-indicator {
+    transition: none !important;
   }
 }

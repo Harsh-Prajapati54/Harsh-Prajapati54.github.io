@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
-import { MOTION_CSS_EASING, MOTION_DURATION_MS } from "@/lib/motion-tokens";
+import { DUR_MS, EASE_CSS } from "@/lib/motion/tokens";
 import {
   useActiveViewport,
   usePrefersReducedMotion,
@@ -275,7 +275,7 @@ export function CurveFittingDemo() {
               y1="80"
               x2="228"
               y2="80"
-              stroke="var(--palette-ink)"
+              stroke="var(--frost)"
               strokeOpacity="0.14"
               strokeDasharray="3 3"
             />
@@ -284,7 +284,7 @@ export function CurveFittingDemo() {
               y1="12"
               x2="120"
               y2="148"
-              stroke="var(--palette-ink)"
+              stroke="var(--frost)"
               strokeOpacity="0.14"
               strokeDasharray="3 3"
             />
@@ -294,7 +294,7 @@ export function CurveFittingDemo() {
                 cx={mapX(pt.x)}
                 cy={mapY(pt.y)}
                 r="3.5"
-                fill="var(--palette-ink)"
+                fill="var(--frost)"
                 fillOpacity="0.8"
               />
             ))}
@@ -303,7 +303,7 @@ export function CurveFittingDemo() {
               style={{
                 transform: `translate3d(0px, ${shiftY.toFixed(1)}px, 0px) rotate(${angleDeg.toFixed(2)}deg)`,
                 transformOrigin: "120px 80px",
-                transition: `transform ${MOTION_DURATION_MS.fast}ms ${MOTION_CSS_EASING.out}`,
+                transition: `transform ${DUR_MS.fast}ms ${EASE_CSS.out}`,
               }}
             >
               <line
@@ -311,7 +311,7 @@ export function CurveFittingDemo() {
                 y1="80"
                 x2="230"
                 y2="80"
-                stroke="var(--palette-accent)"
+                stroke="var(--amber)"
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
@@ -339,7 +339,7 @@ export function CurveFittingDemo() {
               y1="138"
               x2="218"
               y2="138"
-              stroke="var(--palette-ink)"
+              stroke="var(--frost)"
               strokeOpacity="0.22"
             />
             <line
@@ -347,12 +347,12 @@ export function CurveFittingDemo() {
               y1="20"
               x2="22"
               y2="138"
-              stroke="var(--palette-ink)"
+              stroke="var(--frost)"
               strokeOpacity="0.22"
             />
             <polyline
               fill="none"
-              stroke="var(--palette-accent)"
+              stroke="var(--amber)"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"

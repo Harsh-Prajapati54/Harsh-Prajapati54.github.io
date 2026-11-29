@@ -1,5 +1,5 @@
 import * as React from "react";
-import { isConfiguredValue } from "@/data/portfolio";
+import { isConfiguredValue } from "@/lib/links";
 
 interface SmartLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;

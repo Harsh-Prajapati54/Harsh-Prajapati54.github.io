@@ -77,7 +77,7 @@ export function MetricChart({ chart, className }: MetricChartProps) {
                     transform: `scaleX(${ratio})`,
                     transformOrigin: "left center",
                     transition:
-                      "transform var(--motion-duration-base) var(--motion-ease-out)",
+                      "transform var(--dur-base) var(--ease-out)",
                   }}
                   className={cn("h-full w-full rounded-xs border", barStyle)}
                 />

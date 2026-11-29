@@ -1,3 +1,5 @@
+import { isConfiguredValue } from "@/lib/links";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -175,14 +177,7 @@ export interface PortfolioData {
   };
 }
 
-/**
- * Checks whether a configured link or identifier has been replaced
- * with a real value instead of an `[INSERT_...]` placeholder.
- */
-export function isConfiguredValue(value: string): boolean {
-  const trimmed = value.trim();
-  return trimmed.length > 0 && !trimmed.startsWith("[INSERT_");
-}
+export { isConfiguredValue };
 
 export const portfolioData: PortfolioData = {
   profile: {
@@ -216,7 +211,7 @@ export const portfolioData: PortfolioData = {
   },
   navLinks: [
     { label: "Work", href: "#work" },
-    { label: "Architecture", href: "#research" },
+    { label: "Research", href: "#research" },
     { label: "Writing", href: "#writing" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
@@ -459,15 +454,15 @@ export const portfolioData: PortfolioData = {
       status: "completed",
       layout: "standard",
       metricBadge: "2-Stage Hybrid + Rerank",
-      metricSublabel: "Docling + Qdrant + FlashRank",
+      metricSublabel: "BM25 + dense retrieval, RRF (k=60), FlashRank",
       summary:
-        "Research paper Q&A pipeline combining structured PDF parsing, hybrid vector retrieval, neural reranking, and low-latency inference.",
+        "Question answering over research PDFs: BM25 and dense retrieval fused with RRF (k=60), reranked by FlashRank, answered by Llama 3 8B on Groq.",
       stack: [
         "Python",
-        "Docling",
         "PyMuPDF",
         "Ollama",
         "Qdrant",
+        "rank_bm25",
         "FlashRank",
         "Groq API",
       ],
@@ -479,53 +474,59 @@ export const portfolioData: PortfolioData = {
       ],
       deepDive: {
         overview:
-          "Modular retrieval-augmented generation engine engineered for dense scientific PDFs—preserving tables and multi-column reading order before running local embeddings, Qdrant indexing, and cross-encoder reranking.",
+          "PyMuPDF extracts page text, a recursive splitter chunks it, and every question runs BM25 and dense retrieval side by side. RRF fuses the two rankings, FlashRank reranks the fused pool, and the top six chunks are the only context the model answers from.",
         pipeline: [
           {
-            stage: "01 · Structured Ingestion",
-            component: "Docling + PyMuPDF Parsers",
+            stage: "01 · Ingestion",
+            component: "PyMuPDF + recursive splitter",
             detail:
-              "Extracts hierarchical sections and academic tables cleanly without scrambling multi-column PDF text.",
+              "PyMuPDF extracts page text; chunks are 1,000 characters with 200 overlap. Docling is a planned upgrade.",
           },
           {
             stage: "02 · Embedding & Indexing",
-            component: "Ollama + Qdrant Cloud",
+            component: "nomic-embed-text + Qdrant Cloud",
             detail:
-              "Computes dense local embeddings via Ollama and indexes metadata-tagged chunks into Qdrant Cloud.",
+              "768-dimension Ollama embeddings stored in Qdrant Cloud with cosine distance.",
           },
           {
-            stage: "03 · Neural Reranking",
-            component: "FlashRank Cross-Encoder",
+            stage: "03 · Hybrid Retrieval",
+            component: "BM25 + dense, fused with RRF",
             detail:
-              "Re-scores candidate chunks in a second-stage semantic pass to surface the highest-signal evidence spans.",
+              "Top 25 from BM25 and top 25 dense results, fused with Reciprocal Rank Fusion at k=60.",
           },
           {
-            stage: "04 · Grounded Synthesis",
-            component: "Groq API Low-Latency Inference",
+            stage: "04 · Reranking",
+            component: "FlashRank ms-marco-MiniLM-L-12-v2",
             detail:
-              "Feeds top-ranked passages into fast LLM inference for cited, paper-grounded responses.",
+              "FlashRank reranks the fused pool; the top 6 chunks go to the prompt.",
+          },
+          {
+            stage: "05 · Grounded Answer",
+            component: "Llama 3 8B on Groq",
+            detail:
+              "Answers at temperature 0.2 from the top 6 chunks only.",
           },
         ],
         engineeringDecisions: [
-          "Combined Docling structure recovery with PyMuPDF speed so tabular benchmarks and equations inside ML papers remain intact.",
+          "RRF merges BM25 and dense rankings without normalising their scores.",
           "Separated embedding generation (local via Ollama) from vector storage (Qdrant Cloud) and fast reasoning (Groq API) to optimize cost and latency.",
           "Inserted FlashRank second-stage reranking to suppress noisy top-k dense retrieval neighbors before prompt assembly.",
         ],
         benchmarks: [
           {
             label: "PDF Ingestion",
-            value: "Docling + PyMuPDF",
-            note: "Preserves academic tables and layout hierarchy",
+            value: "PyMuPDF",
+            note: "1,000-character chunks with 200 overlap",
           },
           {
             label: "Retrieval Architecture",
-            value: "Qdrant + FlashRank",
-            note: "Vector indexing with second-stage reranking",
+            value: "BM25 + dense, RRF (k=60), FlashRank",
+            note: "Top 25 per retriever, top 6 after reranking",
           },
           {
             label: "Embeddings & Inference",
             value: "Ollama + Groq API",
-            note: "Local embeddings paired with low-latency generation",
+            note: "nomic-embed-text embeddings, Llama 3 8B answers",
           },
         ],
         computeProfile: "Local Ollama embeddings · Qdrant Cloud · Groq fast inference",
@@ -883,3 +884,13 @@ export const portfolioData: PortfolioData = {
     responseNote: "Ahmedabad, Gujarat, India · UTC+05:30 · MS CS (AI/ML) Fall 2028 Track",
   },
 };
+
+/** Writing stays hidden until at least one post has a real URL. */
+export const writingReady = portfolioData.writing.articles.some((article) =>
+  isConfiguredValue(article.url)
+);
+
+/** Nav links for sections that are actually rendered. */
+export const visibleNavLinks = portfolioData.navLinks.filter(
+  (link) => link.href !== "#writing" || writingReady
+);

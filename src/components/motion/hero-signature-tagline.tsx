@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import gsap from "gsap";
-import { MOTION_GSAP_EASE } from "@/lib/motion-tokens";
+type Timeline = ReturnType<typeof import("gsap").gsap.timeline>;
+import { EASE } from "@/lib/motion/tokens";
 import {
   useActiveViewport,
   usePrefersReducedMotion,
@@ -53,7 +53,7 @@ export function HeroSignatureTagline({
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const tokenRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const timelineRef = useRef<Timeline | null>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const isActiveViewport = useActiveViewport(containerRef);
@@ -205,7 +205,12 @@ export function HeroSignatureTagline({
 
     if (tokenEls.length === 0) return;
 
-    const tl = gsap.timeline({
+    let tl: Timeline | null = null;
+    let cancelled = false;
+    // GSAP loads after hydration so it stays out of the first-load bundle.
+    void import("@/lib/motion/gsap").then(({ gsap }) => {
+    if (cancelled) return;
+    const timeline = gsap.timeline({
       onComplete: () => {
         try {
           sessionStorage.setItem(SESSION_KEY, "1");
@@ -216,7 +221,8 @@ export function HeroSignatureTagline({
         timelineRef.current = null;
       },
     });
-    timelineRef.current = tl;
+    tl = timeline;
+    timelineRef.current = timeline;
 
     gsap.set(tokenEls, { opacity: 0.14, y: 3 });
 
@@ -224,13 +230,13 @@ export function HeroSignatureTagline({
 
     tokenEls.forEach((el, idx) => {
       const startAt = idx * stepInterval;
-      tl.to(
+      timeline.to(
         el,
         {
           opacity: 1,
           y: 0,
           duration: 0.22,
-          ease: MOTION_GSAP_EASE.out,
+          ease: EASE.out,
           clearProps: "transform",
         },
         startAt
@@ -249,13 +255,13 @@ export function HeroSignatureTagline({
         opacity: 0,
       });
 
-      tl.to(
+      timeline.to(
         pathEl,
         {
           strokeDashoffset: 0,
           opacity: isPrimary ? 0.72 : 0.34,
           duration: 0.32,
-          ease: MOTION_GSAP_EASE.outExpo,
+          ease: EASE.draw,
         },
         startAt
       ).to(
@@ -263,26 +269,29 @@ export function HeroSignatureTagline({
         {
           opacity: isPrimary ? 0.25 : 0.12,
           duration: 0.3,
-          ease: MOTION_GSAP_EASE.out,
+          ease: EASE.out,
         },
         startAt + 0.34
       );
     });
 
     if (svgEl) {
-      tl.to(
+      timeline.to(
         svgEl,
         {
           opacity: 0,
           duration: 0.35,
-          ease: MOTION_GSAP_EASE.out,
+          ease: EASE.out,
         },
         2.12
       );
     }
 
+    });
+
     return () => {
-      tl.kill();
+      cancelled = true;
+      tl?.kill();
       if (timelineRef.current === tl) {
         timelineRef.current = null;
       }
@@ -336,7 +345,7 @@ export function HeroSignatureTagline({
                 data-primary={arc.isPrimary ? "true" : "false"}
                 fill="none"
                 stroke={
-                  arc.isPrimary ? "var(--palette-accent)" : "var(--palette-ink)"
+                  arc.isPrimary ? "var(--amber)" : "var(--frost)"
                 }
                 strokeWidth={arc.isPrimary ? 1.35 : 1}
                 strokeLinecap="round"

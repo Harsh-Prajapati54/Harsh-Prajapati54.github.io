@@ -1,50 +1,15 @@
-"use client";
-
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  FileText,
-  Mail,
-} from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { isConfiguredValue, portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
+import { CopyEmailButton } from "@/components/sections/copy-email-button";
 
 /**
  * Editorial closing CTA, one-click clipboard email copy, and minimal footer.
  */
 export function ContactFooter() {
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle"
-  );
-
   const email = portfolioData.links.email;
   const emailConfigured = isConfiguredValue(email);
-
-  const handleCopyEmail = async () => {
-    if (!emailConfigured) return;
-
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        textarea.remove();
-      }
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-    setTimeout(() => setCopyState("idle"), 2000);
-  };
 
   return (
     <footer
@@ -72,7 +37,7 @@ export function ContactFooter() {
             {emailConfigured ? (
               <a
                 href={`mailto:${email}`}
-                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-semibold text-background hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="size-4" />
                 <span>{email}</span>
@@ -80,38 +45,20 @@ export function ContactFooter() {
             ) : (
               <SmartLink
                 href={email}
-                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-semibold text-background hover:bg-accent focus-visible:bg-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="size-4" />
                 <span>Email</span>
               </SmartLink>
             )}
 
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-border-strong hover:bg-card-elevated focus-visible:border-border-strong focus-visible:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {copyState === "copied" ? (
-                <>
-                  <Check className="size-3.5 text-accent" />
-                  <span className="text-accent">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3.5 text-muted-foreground" />
-                  <span>
-                    {copyState === "failed" ? "Copy failed" : "Copy email"}
-                  </span>
-                </>
-              )}
-            </button>
+            {emailConfigured ? <CopyEmailButton email={email} /> : null}
 
             <a
               href={portfolioData.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <GitHubIcon className="size-3.5" />
               <span>GitHub</span>
@@ -120,7 +67,7 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.linkedin}
-              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <LinkedInIcon className="size-3.5" />
               <span>LinkedIn</span>
@@ -129,7 +76,7 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.hashnode}
-              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>Hashnode</span>
               <ArrowUpRight className="size-3.5" />
@@ -137,7 +84,7 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.resumePdf}
-              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-4 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FileText className="size-3.5" />
               <span>Resume PDF</span>
@@ -156,7 +103,6 @@ export function ContactFooter() {
             © {new Date().getFullYear()} {portfolioData.profile.name} ·{" "}
             {portfolioData.profile.institution}
           </div>
-          <div>PyTorch First-Principles · Dark &amp; Light Editorial Bento</div>
         </div>
       </div>
     </footer>

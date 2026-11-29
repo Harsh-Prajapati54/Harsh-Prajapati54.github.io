@@ -1,49 +1,21 @@
-"use client";
-
-import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Layers, Play } from "lucide-react";
-import { portfolioData, type FlagshipProject } from "@/data/portfolio";
+import { portfolioData } from "@/data/portfolio";
 import { BentoCard } from "@/components/motion/bento-card";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { SmartLink } from "@/components/ui/smart-link";
 import { SectionHeader } from "@/components/sections/section-header";
 import {
-  ArchitectureDrawer,
-  type DrawerTabId,
-} from "@/components/sections/architecture-drawer";
+  DeepDiveButton,
+  DeepDiveProvider,
+} from "@/components/sections/deep-dive";
 
 const INTERACTIVE_DEMO_PROJECT_IDS = new Set(["gpt-from-scratch", "med-x"]);
 
 /**
- * Asymmetric project grid opening the architecture deep-dive drawer.
+ * Asymmetric project grid (server-rendered). Only the deep-dive buttons are
+ * client islands; the drawer loads on first open.
  */
 export function FlagshipBento() {
-  const [selectedProject, setSelectedProject] =
-    useState<FlagshipProject | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [initialTab, setInitialTab] = useState<DrawerTabId>("pipeline");
-  const triggerRef = useRef<HTMLElement | null>(null);
-
-  const openDeepDive = (
-    project: FlagshipProject,
-    tab: DrawerTabId,
-    triggerEl: HTMLElement | null
-  ) => {
-    triggerRef.current = triggerEl;
-    setSelectedProject(project);
-    setInitialTab(tab);
-    setDrawerOpen(true);
-  };
-
-  const handleDrawerOpenChange = (nextOpen: boolean) => {
-    setDrawerOpen(nextOpen);
-    if (!nextOpen) {
-      requestAnimationFrame(() => {
-        triggerRef.current?.focus({ preventScroll: true });
-      });
-    }
-  };
-
   return (
     <section id="work" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -55,6 +27,7 @@ export function FlagshipBento() {
         />
 
         {/* 6-column Bento Grid: 2 Wide Featured Cards (3 cols each) + 3 Standard Cards (2 cols each) */}
+        <DeepDiveProvider>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
           {portfolioData.flagshipProjects.map((project) => {
             const isWide = project.layout === "wide";
@@ -125,29 +98,25 @@ export function FlagshipBento() {
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={(e) =>
-                            openDeepDive(project, "pipeline", e.currentTarget)
-                          }
-                          className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-accent/45 bg-accent-tint px-3 py-1.5 font-mono text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        <DeepDiveButton
+                          projectId={project.id}
+                          tab="pipeline"
+                          className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <Layers className="size-3.5" />
                           <span>Architecture Deep-Dive</span>
                           <ArrowRight className="size-3.5" />
-                        </button>
+                        </DeepDiveButton>
 
                         {hasDemo ? (
-                          <button
-                            type="button"
-                            onClick={(e) =>
-                              openDeepDive(project, "demo", e.currentTarget)
-                            }
-                            className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs font-medium text-foreground hover:border-accent/50 hover:text-accent focus-visible:border-accent/50 focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          <DeepDiveButton
+                            projectId={project.id}
+                            tab="demo"
+                            className="interactive-quiet inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            <Play className="size-3 text-accent" />
+                            <Play className="size-3 text-foreground" />
                             <span>Interactive Demo</span>
-                          </button>
+                          </DeepDiveButton>
                         ) : null}
                       </div>
 
@@ -156,7 +125,7 @@ export function FlagshipBento() {
                           <SmartLink
                             key={link.label}
                             href={link.url}
-                            className="interactive-quiet inline-flex items-center gap-1 font-mono text-xs font-medium text-accent underline-offset-4 hover:underline focus-visible:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+                            className="interactive-quiet inline-flex items-center gap-1 font-mono text-xs font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                           >
                             <span>{link.label}</span>
                             <ArrowUpRight className="size-3.5" />
@@ -170,14 +139,8 @@ export function FlagshipBento() {
             );
           })}
         </div>
+        </DeepDiveProvider>
       </div>
-
-      <ArchitectureDrawer
-        project={selectedProject}
-        open={drawerOpen}
-        initialTab={initialTab}
-        onOpenChange={handleDrawerOpenChange}
-      />
     </section>
   );
 }

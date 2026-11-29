@@ -53,7 +53,7 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#work"
-            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-semibold text-background hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>Explore Projects</span>
             <ArrowDownRight className="size-4" />
@@ -63,7 +63,7 @@ export function Hero() {
             href={portfolioData.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <GitHubIcon className="size-4" />
             <span>View GitHub</span>
@@ -72,7 +72,7 @@ export function Hero() {
 
           <SmartLink
             href={portfolioData.links.resumePdf}
-            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-5 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-card px-5 text-sm font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <FileText className="size-4" />
             <span>Download CV</span>
@@ -90,7 +90,7 @@ export function Hero() {
                 idx >= 2 ? "sm:border-t sm:border-border lg:border-t-0" : ""
               } ${idx > 0 ? "lg:border-l lg:border-border" : ""}`}
             >
-              <div className="font-mono text-2xl font-semibold tracking-tight text-accent sm:text-[1.65rem]">
+              <div className="font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-[1.65rem]">
                 {metric.numericValue !== undefined ? (
                   <NumberTicker
                     value={metric.numericValue}

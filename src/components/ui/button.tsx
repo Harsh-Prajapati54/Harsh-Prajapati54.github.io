@@ -8,14 +8,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-accent text-accent-foreground hover:opacity-90 active:opacity-80",
+          "bg-foreground text-background hover:bg-accent active:opacity-80",
         secondary:
-          "border border-accent/40 bg-accent-tint text-accent hover:bg-accent hover:text-accent-foreground active:opacity-85",
+          "border border-border-strong bg-card text-foreground hover:border-accent hover:text-accent active:opacity-85",
         outline:
           "border border-border bg-card text-foreground hover:border-border-strong hover:bg-card-elevated active:bg-card-elevated",
         ghost:
           "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.09]",
-        link: "text-accent underline-offset-4 hover:underline focus-visible:underline",
+        link: "text-foreground underline-offset-4 hover:underline focus-visible:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

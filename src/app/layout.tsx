@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
-import { SmoothScrollProvider } from "@/components/motion/smooth-scroll";
+import { MotionEngine } from "@/components/motion/motion-engine";
 import { portfolioData } from "@/data/portfolio";
 import "./globals.css";
 
@@ -18,10 +18,13 @@ const inter = Inter({
   display: "swap",
 });
 
+// Mono is only used for small labels below the fold of the LCP headline, so it
+// is not preloaded and does not compete with the headline font.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 });
 
 const siteUrl =
@@ -30,7 +33,7 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
+      : "https://harsh-prajapati54.github.io");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -62,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F1110",
+  themeColor: "#0B1B2B",
   colorScheme: "dark",
 };
 
@@ -77,7 +80,8 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        {children}
+        <MotionEngine />
       </body>
     </html>
   );

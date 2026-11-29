@@ -27,7 +27,7 @@ export function Writing() {
 
           <SmartLink
             href={writing.profileUrl}
-            className="interactive-quiet inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-accent/45 bg-accent-tint px-4 py-2 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground sm:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-border-strong bg-card px-4 py-2 font-mono text-xs font-medium text-foreground hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent sm:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <BookMarked className="size-3.5" />
             <span>Hashnode Publication</span>
@@ -67,7 +67,7 @@ export function Writing() {
                   </p>
                 </div>
 
-                <div className="interactive-quiet inline-flex shrink-0 items-center gap-1.5 self-start font-mono text-xs font-semibold text-accent underline-offset-4 group-hover:underline group-focus-visible:underline sm:self-center">
+                <div className="interactive-quiet inline-flex shrink-0 items-center gap-1.5 self-start font-mono text-xs font-semibold text-foreground underline-offset-4 group-hover:underline group-focus-visible:underline sm:self-center">
                   <span>Read note</span>
                   <ArrowUpRight className="size-4" />
                 </div>

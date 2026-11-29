@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { RotateCcw, Undo2 } from "lucide-react";
-import { MOTION_CSS_EASING, MOTION_DURATION_MS } from "@/lib/motion-tokens";
+import { DUR_MS, EASE_CSS } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
 
 interface TokenCandidate {
@@ -209,7 +209,7 @@ export function ProbabilityBarChartDemo() {
                   style={{
                     transform: `scaleX(${item.prob})`,
                     transformOrigin: "left center",
-                    transition: `transform ${MOTION_DURATION_MS.fast}ms ${MOTION_CSS_EASING.out}`,
+                    transition: `transform ${DUR_MS.fast}ms ${EASE_CSS.out}`,
                   }}
                   className={cn(
                     "h-full w-full",

@@ -6,6 +6,7 @@ import { ClassicalArchive } from "@/components/sections/classical-archive";
 import { StackPhilosophy } from "@/components/sections/stack-philosophy";
 import { Writing } from "@/components/sections/writing";
 import { Credentials } from "@/components/sections/credentials";
+import { portfolioData, visibleNavLinks, writingReady } from "@/data/portfolio";
 import { ContactFooter } from "@/components/sections/contact-footer";
 
 export default function HomePage() {
@@ -18,7 +19,13 @@ export default function HomePage() {
         Skip to selected systems
       </a>
 
-      <Navbar />
+      <Navbar
+        links={visibleNavLinks}
+        name={portfolioData.profile.name}
+        monogram={portfolioData.profile.monogram}
+        resumeUrl={portfolioData.links.resumePdf}
+        githubUrl={portfolioData.links.github}
+      />
 
       <main className="flex-1">
         <Hero />
@@ -26,7 +33,7 @@ export default function HomePage() {
         <CurrentResearch />
         <ClassicalArchive />
         <StackPhilosophy />
-        <Writing />
+        {writingReady ? <Writing /> : null}
         <Credentials />
       </main>
 

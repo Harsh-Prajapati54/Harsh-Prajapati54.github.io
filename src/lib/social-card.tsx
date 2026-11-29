@@ -10,13 +10,15 @@ export const SOCIAL_CARD_SIZE = {
 
 export const SOCIAL_CARD_CONTENT_TYPE = "image/png";
 
-const BG = "#0F1110";
-const INK = "#F4EFE6";
-const ACCENT = "#FF7A1A";
+// The site palette: Night Lab, Frost, Signal Amber. Tints are Frost by opacity.
+const BG = "#0B1B2B";
+const INK = "#E9EEF2";
+const ACCENT = "#FFB020";
+const ink = (alpha: number) => `rgba(233, 238, 242, ${alpha})`;
 
 /**
- * Renders the 1200x630 social preview card strictly using the 3-colour
- * dark mode palette (#0F1110 background, #F4EFE6 text/tints, #FF7A1A accent).
+ * Renders the 1200x630 social preview card in the site palette: Night Lab
+ * background, Frost text and lines, Signal Amber only on the measured figure.
  */
 export function renderSocialCardImage() {
   const keyStats = [
@@ -37,7 +39,7 @@ export function renderSocialCardImage() {
           backgroundColor: BG,
           color: INK,
           padding: "56px 64px",
-          border: "1px solid rgba(244, 239, 230, 0.14)",
+          border: `1px solid ${ink(0.14)}`,
           fontFamily: "sans-serif",
         }}
       >
@@ -58,9 +60,9 @@ export function renderSocialCardImage() {
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: "10px",
-                border: "1px solid rgba(255, 122, 26, 0.55)",
-                backgroundColor: "rgba(255, 122, 26, 0.14)",
-                color: ACCENT,
+                border: `1px solid ${ink(0.28)}`,
+                backgroundColor: ink(0.04),
+                color: INK,
                 fontSize: "20px",
                 fontWeight: 700,
               }}
@@ -74,7 +76,7 @@ export function renderSocialCardImage() {
               <span
                 style={{
                   fontSize: "15px",
-                  color: "rgba(244, 239, 230, 0.7)",
+                  color: ink(0.7),
                 }}
               >
                 {portfolioData.profile.eyebrowBadge}
@@ -88,10 +90,10 @@ export function renderSocialCardImage() {
               alignItems: "center",
               padding: "8px 16px",
               borderRadius: "999px",
-              border: "1px solid rgba(244, 239, 230, 0.2)",
-              backgroundColor: "rgba(244, 239, 230, 0.05)",
+              border: `1px solid ${ink(0.2)}`,
+              backgroundColor: ink(0.05),
               fontSize: "14px",
-              color: "rgba(244, 239, 230, 0.85)",
+              color: ink(0.85),
             }}
           >
             First-Principles PyTorch Systems
@@ -112,7 +114,7 @@ export function renderSocialCardImage() {
               width: "64px",
               height: "4px",
               borderRadius: "2px",
-              backgroundColor: ACCENT,
+              backgroundColor: ink(0.28),
             }}
           />
           <div
@@ -129,7 +131,7 @@ export function renderSocialCardImage() {
             style={{
               fontSize: "22px",
               lineHeight: 1.45,
-              color: "rgba(244, 239, 230, 0.74)",
+              color: ink(0.74),
             }}
           >
             Custom GPT pretraining pipelines, multi-label clinical vision, and
@@ -142,8 +144,8 @@ export function renderSocialCardImage() {
           style={{
             display: "flex",
             borderRadius: "14px",
-            border: "1px solid rgba(244, 239, 230, 0.16)",
-            backgroundColor: "rgba(244, 239, 230, 0.035)",
+            border: `1px solid ${ink(0.16)}`,
+            backgroundColor: ink(0.035),
           }}
         >
           {keyStats.map((stat, idx) => (
@@ -155,14 +157,14 @@ export function renderSocialCardImage() {
                 flexDirection: "column",
                 padding: "20px 26px",
                 borderLeft:
-                  idx > 0 ? "1px solid rgba(244, 239, 230, 0.14)" : "none",
+                  idx > 0 ? `1px solid ${ink(0.14)}` : "none",
               }}
             >
               <span
                 style={{
                   fontSize: "34px",
                   fontWeight: 700,
-                  color: ACCENT,
+                  color: idx === 0 ? ACCENT : INK,
                 }}
               >
                 {stat.value}
@@ -173,7 +175,7 @@ export function renderSocialCardImage() {
                   fontSize: "14px",
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
-                  color: "rgba(244, 239, 230, 0.74)",
+                  color: ink(0.74),
                 }}
               >
                 {stat.label}
