@@ -95,11 +95,13 @@ export default function RagDemo() {
         ease: EASE.inOut,
         stagger: 0.03,
         onComplete: () => {
-          gsap.to(merged, { opacity: 0, duration: DUR.fast, ease: EASE.out });
+          if (merged.length) gsap.to(merged, { opacity: 0, duration: DUR.fast, ease: EASE.out });
         },
       });
     }
-    gsap.set(merged, { opacity: p === "lists" ? 1 : 0 });
+    // Duplicate copies show only in the two-list view (guard: GSAP warns on an empty target list).
+    const duplicates = els.filter((el) => isDuplicate(entries.find((e) => e.key === el.dataset.entry)!));
+    if (duplicates.length) gsap.set(duplicates, { opacity: p === "lists" ? 1 : 0 });
     return null;
   };
 
