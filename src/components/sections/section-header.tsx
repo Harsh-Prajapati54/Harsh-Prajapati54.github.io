@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/motion/reveal-heading";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
@@ -9,7 +10,7 @@ interface SectionHeaderProps {
 }
 
 /**
- * Static editorial section header (`01 / Selected Systems`).
+ * Section header (`01 / Selected Systems`); the title reveals line by line.
  */
 export function SectionHeader({
   index,
@@ -26,9 +27,9 @@ export function SectionHeader({
         </span>
         <span className="text-muted-foreground">/ {eyebrow}</span>
       </div>
-      <h2 className="font-serif text-3xl tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+      <RevealHeading className="font-serif text-3xl tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
         {title}
-      </h2>
+      </RevealHeading>
       {subtitle ? (
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {subtitle}

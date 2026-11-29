@@ -212,6 +212,7 @@ export const portfolioData: PortfolioData = {
   navLinks: [
     { label: "Work", href: "#work" },
     { label: "Research", href: "#research" },
+    { label: "How I build", href: "#how-i-build" },
     { label: "Writing", href: "#writing" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },

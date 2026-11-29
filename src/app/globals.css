@@ -117,20 +117,64 @@
   transition-timing-function: var(--ease-out);
 }
 
-/* Subtle editorial architectural grid derived solely from text opacity tint */
-.bg-editorial-grid {
+/*
+ * Hero: static attention-matrix grid (fallback for the WebGL scene, identical
+ * geometry: 32px cells, 1px Frost lines, lower triangle = the causal mask).
+ */
+.hero-scene {
+  container-type: size;
+}
+
+.hero-grid-fallback {
   background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--frost) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--frost) 7%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 48px 48px;
+    linear-gradient(to right, color-mix(in srgb, var(--frost) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--frost) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  /* Keep cells where column <= row: a 45° cut from the top-left corner. */
+  mask-image: linear-gradient(225deg, transparent calc(100cqw / 1.41421), #000 0);
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.hero-grid-fallback[data-hidden] {
+  opacity: 0;
+}
+
+/*
+ * Tagline: hidden during the intro while it is generated. If the generator
+ * never starts (no JS, slow device), the plain text fades in at 2.4s.
+ */
+html.intro .hero-tagline-text {
+  animation: tagline-fallback var(--dur-base) var(--ease-out) 2.4s both;
+}
+
+.hero-tagline[data-generating] .hero-tagline-text {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes tagline-fallback {
+  from {
+    opacity: 0;
+  }
+}
+
+/* How I build: the static stack is the default; the pinned story replaces it. */
+[data-story-mode="motion"] [data-story-static] {
+  display: none;
+}
+
+.story-track {
+  height: 280vh;
+}
+
+@media (min-width: 1024px) {
+  .story-track {
+    height: 310vh;
+  }
+
+  .story-panel {
+    min-height: calc(100vh - 4rem);
+  }
 }
 
 /* Nav indicator: glides between links (state transition), jumps on first placement */

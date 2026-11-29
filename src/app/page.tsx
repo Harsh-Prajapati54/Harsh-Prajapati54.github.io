@@ -4,6 +4,7 @@ import { FlagshipBento } from "@/components/sections/flagship-bento";
 import { CurrentResearch } from "@/components/sections/current-research";
 import { ClassicalArchive } from "@/components/sections/classical-archive";
 import { StackPhilosophy } from "@/components/sections/stack-philosophy";
+import { HowIBuild } from "@/components/story/how-i-build";
 import { Writing } from "@/components/sections/writing";
 import { Credentials } from "@/components/sections/credentials";
 import { portfolioData, visibleNavLinks, writingReady } from "@/data/portfolio";
@@ -32,6 +33,7 @@ export default function HomePage() {
         <FlagshipBento />
         <CurrentResearch />
         <ClassicalArchive />
+        <HowIBuild />
         <StackPhilosophy />
         {writingReady ? <Writing /> : null}
         <Credentials />

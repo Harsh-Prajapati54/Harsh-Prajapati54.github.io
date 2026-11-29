@@ -18,7 +18,7 @@ export function Writing() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <SectionHeader
-            index="05"
+            index="06"
             eyebrow="Technical Writing"
             title="Research Notes & Engineering Deep-Dives"
             subtitle="Long-form implementation notes documenting PyTorch internals, clinical model calibration, and hybrid retrieval architectures."

@@ -18,7 +18,7 @@ export function Credentials() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="06"
+          index="07"
           eyebrow="Background & Credentials"
           title="Education, Certifications & Competitive Coding"
           subtitle="Academic training in Computer Science & Engineering paired with foundational ML certification and algorithmic problem solving."

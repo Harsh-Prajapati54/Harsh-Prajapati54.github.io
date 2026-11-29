@@ -3,6 +3,7 @@ import { isConfiguredValue, portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
 import { CopyEmailButton } from "@/components/sections/copy-email-button";
+import { RevealHeading } from "@/components/motion/reveal-heading";
 
 /**
  * Editorial closing CTA, one-click clipboard email copy, and minimal footer.
@@ -20,14 +21,14 @@ export function ContactFooter() {
         <div className="rounded-2xl border border-border bg-background p-7 sm:p-10 lg:p-12">
           <div className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
             <span className="inline-flex items-center rounded-md border border-border bg-card px-2 py-0.5 font-semibold text-foreground/85">
-              07
+              08
             </span>
             <span className="text-muted-foreground">/ Contact</span>
           </div>
 
-          <h2 className="max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <RevealHeading className="max-w-3xl font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
             {portfolioData.contact.heading}
-          </h2>
+          </RevealHeading>
 
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {portfolioData.contact.statement}

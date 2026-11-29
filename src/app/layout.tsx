@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { MotionEngine } from "@/components/motion/motion-engine";
 import { portfolioData } from "@/data/portfolio";
+import { INTRO_SESSION_KEY } from "@/lib/motion/tokens";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -26,6 +27,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
   preload: false,
 });
+
+// Runs before first paint: the intro plays once per session, never with
+// reduced motion. Everything stays readable if this never runs.
+const introScript = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('${INTRO_SESSION_KEY}'))return;document.documentElement.classList.add('intro')}catch(e){}})();`;
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -78,7 +83,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
         <MotionEngine />

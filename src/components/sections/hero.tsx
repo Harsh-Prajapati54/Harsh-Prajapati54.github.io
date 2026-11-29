@@ -4,12 +4,15 @@ import { Badge } from "@/components/ui/badge";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
 import { NumberTicker } from "@/components/motion/number-ticker";
-import { HeroSignatureTagline } from "@/components/motion/hero-signature-tagline";
+import { HeroScene } from "@/components/hero/hero-scene";
+import { HeroTagline } from "@/components/hero/hero-tagline";
+import heroTokens from "@/data/demos/hero-tokens.json";
 
 /**
- * Above-the-fold Hero: main heading & benchmark strip are visible from first
- * paint for zero LCP delay; only the tagline runs the one-time causal-arc
- * signature animation.
+ * Hero. The headline is static and visible from first paint (it is the LCP
+ * element). During the once-per-session intro the tagline is generated token
+ * by token over a causal attention mask. Behind it, the static attention grid
+ * upgrades to WebGL.
  */
 export function Hero() {
   return (
@@ -17,11 +20,9 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden border-b border-border bg-background"
     >
-      {/* Restrained architectural grid derived solely from text opacity tint */}
-      <div
-        aria-hidden="true"
-        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_40%,transparent_100%)]"
-      />
+      <div className="hero-scene pointer-events-none absolute inset-0">
+        <HeroScene />
+      </div>
 
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
         {/* Eyebrow Badge */}
@@ -44,8 +45,10 @@ export function Hero() {
         </h1>
 
         {/* Tagline — one-time causal-arc token signature animation */}
-        <HeroSignatureTagline
+        <HeroTagline
           text={portfolioData.profile.heroSubheadline}
+          tokens={heroTokens.tokens}
+          attention={heroTokens.attention}
           className="mt-6 max-w-2xl"
         />
 

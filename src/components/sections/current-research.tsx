@@ -1,6 +1,7 @@
 import { Cpu, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { Badge, StatusBadge } from "@/components/ui/badge";
+import { RevealHeading } from "@/components/motion/reveal-heading";
 
 /**
  * Editorial research banner highlighting active Multimodal VLM R&D under
@@ -27,9 +28,9 @@ export function CurrentResearch() {
                 </span>
               </div>
 
-              <h2 className="font-serif text-2xl leading-snug tracking-tight text-foreground sm:text-3xl">
+              <RevealHeading className="font-serif text-2xl leading-snug tracking-tight text-foreground sm:text-3xl">
                 {currentResearch.title}
-              </h2>
+              </RevealHeading>
 
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {currentResearch.summary}
