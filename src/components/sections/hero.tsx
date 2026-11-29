@@ -53,7 +53,7 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#work"
-            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-xs hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>Explore Projects</span>
             <ArrowDownRight className="size-4" />
@@ -72,7 +72,6 @@ export function Hero() {
 
           <SmartLink
             href={portfolioData.links.resumePdf}
-            placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
             className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-5 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <FileText className="size-4" />
@@ -81,7 +80,7 @@ export function Hero() {
         </div>
 
         {/* Compact Monospace Metric Strip */}
-        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-xs sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-2 lg:grid-cols-4">
           {portfolioData.heroMetrics.map((metric, idx) => (
             <div
               key={metric.id}

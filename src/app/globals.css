@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -33,18 +30,12 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/*
- * Strict 3-Colour Design System + Central Motion Tokens:
- * - Light mode: bg #F4EFE6, text #0F1110, accent #B34700
- * - Dark mode:  bg #0F1110, text #F4EFE6, accent #FF7A1A
- * - Motion: 3 durations (150ms, 220ms, 360ms) & 3 custom curves
- */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --radius: 0.75rem;
-  --palette-bg: #F4EFE6;
-  --palette-ink: #0F1110;
-  --palette-accent: #B34700;
+  --palette-bg: #0F1110;
+  --palette-ink: #F4EFE6;
+  --palette-accent: #FF7A1A;
 
   --motion-duration-fast: 150ms;
   --motion-duration-base: 220ms;
@@ -52,34 +43,6 @@
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-
-  --background: var(--palette-bg);
-  --foreground: var(--palette-ink);
-  --card: color-mix(in srgb, var(--palette-ink) 3%, var(--palette-bg));
-  --card-elevated: color-mix(in srgb, var(--palette-ink) 6%, var(--palette-bg));
-  --card-foreground: var(--palette-ink);
-  --popover: color-mix(in srgb, var(--palette-ink) 4%, var(--palette-bg));
-  --popover-foreground: var(--palette-ink);
-  --primary: var(--palette-accent);
-  --primary-foreground: var(--palette-bg);
-  --secondary: color-mix(in srgb, var(--palette-ink) 6%, var(--palette-bg));
-  --secondary-foreground: var(--palette-ink);
-  --muted: color-mix(in srgb, var(--palette-ink) 6%, var(--palette-bg));
-  --muted-foreground: color-mix(in srgb, var(--palette-ink) 70%, transparent);
-  --accent: var(--palette-accent);
-  --accent-foreground: var(--palette-bg);
-  --accent-tint: color-mix(in srgb, var(--palette-accent) 12%, transparent);
-  --border: color-mix(in srgb, var(--palette-ink) 14%, transparent);
-  --border-strong: color-mix(in srgb, var(--palette-ink) 28%, transparent);
-  --input: color-mix(in srgb, var(--palette-ink) 16%, transparent);
-  --ring: var(--palette-accent);
-}
-
-.dark {
-  color-scheme: dark;
-  --palette-bg: #0F1110;
-  --palette-ink: #F4EFE6;
-  --palette-accent: #FF7A1A;
 
   --background: var(--palette-bg);
   --foreground: var(--palette-ink);
@@ -161,34 +124,8 @@
   background-size: 48px 48px;
 }
 
-/* View Transitions API timing for shared-element card morph */
-::view-transition-group(flagship-detail-card) {
-  animation-duration: var(--motion-duration-slow);
-  animation-timing-function: var(--motion-ease-out-expo);
-}
-
-::view-transition-old(flagship-detail-card),
-::view-transition-new(flagship-detail-card) {
-  animation-duration: var(--motion-duration-base);
-  animation-timing-function: var(--motion-ease-out);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
   }
 }

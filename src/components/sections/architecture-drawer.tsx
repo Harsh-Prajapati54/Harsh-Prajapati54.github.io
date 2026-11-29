@@ -20,22 +20,6 @@ import { SmartLink } from "@/components/ui/smart-link";
 
 export type DrawerTabId = "pipeline" | "decisions" | "benchmarks" | "demo";
 
-const LazyDualListMergeDemo = dynamic(
-  () =>
-    import("@/components/demos/dual-list-merge-demo").then(
-      (mod) => mod.DualListMergeDemo
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <DemoFallback
-        title="Dual-List Merge & Rerank Simulation"
-        summary="Hybrid Qdrant + Docling list fusion, FlashRank secondary reorder, and cited answer streaming."
-      />
-    ),
-  }
-);
-
 const LazySplitImageScrubberDemo = dynamic(
   () =>
     import("@/components/demos/split-image-scrubber-demo").then(
@@ -68,29 +52,22 @@ const LazyProbabilityBarChartDemo = dynamic(
   }
 );
 
-const DEMO_PROJECT_IDS = new Set([
-  "ask-my-paper",
-  "med-x",
-  "gpt-from-scratch",
-]);
+const DEMO_PROJECT_IDS = new Set(["med-x", "gpt-from-scratch"]);
 
 interface ArchitectureDrawerProps {
   project: FlagshipProject | null;
   open: boolean;
   initialTab?: DrawerTabId;
-  useViewTransition?: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 /**
- * Slide-over Architecture Deep-Dive drawer supporting View Transitions API
- * shared-element morphing, keyboard Esc/focus restoration, and lazy demos.
+ * Slide-over architecture deep-dive drawer with lazy demos.
  */
 export function ArchitectureDrawer({
   project,
   open,
   initialTab = "pipeline",
-  useViewTransition = false,
   onOpenChange,
 }: ArchitectureDrawerProps) {
   const tabScopeKey = `${project?.id ?? "none"}:${initialTab}:${open ? "1" : "0"}`;
@@ -108,17 +85,6 @@ export function ArchitectureDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        disableAnimation={useViewTransition}
-        onCloseAutoFocus={(event) => {
-          if (useViewTransition) {
-            event.preventDefault();
-          }
-        }}
-        style={
-          open && useViewTransition
-            ? { viewTransitionName: "flagship-detail-card" }
-            : undefined
-        }
         className="w-full max-w-2xl overflow-y-auto bg-background p-0 sm:max-w-2xl"
       >
         {project ? (
@@ -250,9 +216,7 @@ export function ArchitectureDrawer({
 
                 {hasDemo ? (
                   <TabsContent value="demo" className="mt-5">
-                    {project.id === "ask-my-paper" ? (
-                      <LazyDualListMergeDemo />
-                    ) : project.id === "med-x" ? (
+                    {project.id === "med-x" ? (
                       <LazySplitImageScrubberDemo />
                     ) : project.id === "gpt-from-scratch" ? (
                       <LazyProbabilityBarChartDemo />
@@ -290,7 +254,6 @@ export function ArchitectureDrawer({
                     <SmartLink
                       key={link.label}
                       href={link.url}
-                      placeholderNote={`Set ${link.url} in src/data/portfolio.ts`}
                       className="interactive-quiet inline-flex items-center gap-1.5 rounded-lg border border-accent/45 bg-accent-tint px-3.5 py-2 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>{link.label}</span>

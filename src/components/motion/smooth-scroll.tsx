@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { MotionConfig } from "motion/react";
 
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
 }
 
 /**
- * Provides global Motion reduced-motion coordination and native anchor
- * navigation without hijacking wheel scrolling.
+ * Native anchor navigation for in-page links without hijacking wheel scrolling.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
@@ -39,5 +37,5 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     return () => document.removeEventListener("click", handleHashClick);
   }, []);
 
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <>{children}</>;
 }

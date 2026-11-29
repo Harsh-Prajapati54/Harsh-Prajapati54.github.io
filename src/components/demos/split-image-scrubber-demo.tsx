@@ -309,7 +309,7 @@ export function SplitImageScrubberDemo() {
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-0"
         >
           <div className="h-full w-px -translate-x-1/2 bg-accent" />
-          <div className="absolute left-0 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent bg-background text-accent shadow-sm">
+          <div className="absolute left-0 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent bg-background text-accent">
             <MoveHorizontal className="size-3.5" />
           </div>
         </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { ArrowRight, ArrowUpRight, Layers, Play } from "lucide-react";
 import { portfolioData, type FlagshipProject } from "@/data/portfolio";
 import { BentoCard } from "@/components/motion/bento-card";
@@ -12,42 +11,18 @@ import {
   ArchitectureDrawer,
   type DrawerTabId,
 } from "@/components/sections/architecture-drawer";
-import { usePrefersReducedMotion } from "@/lib/motion-utils";
 
-const INTERACTIVE_DEMO_PROJECT_IDS = new Set([
-  "gpt-from-scratch",
-  "med-x",
-  "ask-my-paper",
-]);
-
-interface ViewTransitionLike {
-  finished: Promise<void>;
-  skipTransition: () => void;
-}
-
-type DocumentWithVT = Document & {
-  startViewTransition?: (update: () => void) => ViewTransitionLike;
-};
+const INTERACTIVE_DEMO_PROJECT_IDS = new Set(["gpt-from-scratch", "med-x"]);
 
 /**
- * Asymmetric 5-Project Flagship Bento Grid paired with a View Transitions API
- * shared-element morph into the Architecture Deep-Dive / Interactive Demo view.
+ * Asymmetric project grid opening the architecture deep-dive drawer.
  */
 export function FlagshipBento() {
   const [selectedProject, setSelectedProject] =
     useState<FlagshipProject | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [initialTab, setInitialTab] = useState<DrawerTabId>("pipeline");
-  const [morphCardId, setMorphCardId] = useState<string | null>(null);
-
-  const prefersReducedMotion = usePrefersReducedMotion();
   const triggerRef = useRef<HTMLElement | null>(null);
-  const activeTransitionRef = useRef<ViewTransitionLike | null>(null);
-
-  const canUseViewTransition = () =>
-    typeof document !== "undefined" &&
-    typeof (document as DocumentWithVT).startViewTransition === "function" &&
-    !prefersReducedMotion;
 
   const openDeepDive = (
     project: FlagshipProject,
@@ -55,81 +30,18 @@ export function FlagshipBento() {
     triggerEl: HTMLElement | null
   ) => {
     triggerRef.current = triggerEl;
-
-    if (!canUseViewTransition()) {
-      setSelectedProject(project);
-      setInitialTab(tab);
-      setDrawerOpen(true);
-      return;
-    }
-
-    if (activeTransitionRef.current) {
-      activeTransitionRef.current.skipTransition();
-      activeTransitionRef.current = null;
-    }
-
-    flushSync(() => {
-      setMorphCardId(project.id);
-    });
-
-    const doc = document as DocumentWithVT;
-    const transition = doc.startViewTransition!(() => {
-      flushSync(() => {
-        setMorphCardId(null);
-        setSelectedProject(project);
-        setInitialTab(tab);
-        setDrawerOpen(true);
-      });
-    });
-
-    activeTransitionRef.current = transition;
-    transition.finished
-      .catch(() => undefined)
-      .finally(() => {
-        if (activeTransitionRef.current === transition) {
-          activeTransitionRef.current = null;
-        }
-      });
+    setSelectedProject(project);
+    setInitialTab(tab);
+    setDrawerOpen(true);
   };
 
   const handleDrawerOpenChange = (nextOpen: boolean) => {
-    if (nextOpen) {
-      setDrawerOpen(true);
-      return;
-    }
-
-    const closingProject = selectedProject;
-    if (!canUseViewTransition() || !closingProject) {
-      setDrawerOpen(false);
+    setDrawerOpen(nextOpen);
+    if (!nextOpen) {
       requestAnimationFrame(() => {
         triggerRef.current?.focus({ preventScroll: true });
       });
-      return;
     }
-
-    if (activeTransitionRef.current) {
-      activeTransitionRef.current.skipTransition();
-      activeTransitionRef.current = null;
-    }
-
-    const doc = document as DocumentWithVT;
-    const transition = doc.startViewTransition!(() => {
-      flushSync(() => {
-        setDrawerOpen(false);
-        setMorphCardId(closingProject.id);
-      });
-    });
-
-    activeTransitionRef.current = transition;
-    transition.finished
-      .catch(() => undefined)
-      .finally(() => {
-        setMorphCardId(null);
-        if (activeTransitionRef.current === transition) {
-          activeTransitionRef.current = null;
-        }
-        triggerRef.current?.focus({ preventScroll: true });
-      });
   };
 
   return (
@@ -150,18 +62,9 @@ export function FlagshipBento() {
               ? "md:col-span-2 lg:col-span-3"
               : "md:col-span-1 lg:col-span-2";
             const hasDemo = INTERACTIVE_DEMO_PROJECT_IDS.has(project.id);
-            const isMorphingSource = morphCardId === project.id && !drawerOpen;
 
             return (
-              <BentoCard
-                key={project.id}
-                className={colSpanClass}
-                style={
-                  isMorphingSource
-                    ? { viewTransitionName: "flagship-detail-card" }
-                    : undefined
-                }
-              >
+              <BentoCard key={project.id} className={colSpanClass}>
                 <article className="flex h-full flex-col justify-between p-6 sm:p-7">
                   <div>
                     {/* Category & Status Row */}
@@ -253,7 +156,6 @@ export function FlagshipBento() {
                           <SmartLink
                             key={link.label}
                             href={link.url}
-                            placeholderNote={`Update ${link.url} in src/data/portfolio.ts`}
                             className="interactive-quiet inline-flex items-center gap-1 font-mono text-xs font-medium text-accent underline-offset-4 hover:underline focus-visible:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
                           >
                             <span>{link.label}</span>
@@ -274,7 +176,6 @@ export function FlagshipBento() {
         project={selectedProject}
         open={drawerOpen}
         initialTab={initialTab}
-        useViewTransition={canUseViewTransition()}
         onOpenChange={handleDrawerOpenChange}
       />
     </section>

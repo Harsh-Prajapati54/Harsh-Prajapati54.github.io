@@ -5,7 +5,6 @@ import { ArrowUpRight, Menu } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   Sheet,
   SheetContent,
@@ -19,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Sticky editorial navigation bar with active section scroll-spy,
- * dark/light palette toggle, and an accessible slide-over mobile drawer.
+ * and an accessible slide-over mobile drawer.
  */
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -81,7 +80,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Wordmark */}
         <a
@@ -129,11 +128,10 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right CTAs, Theme Toggle & Mobile Menu */}
+        {/* Right CTAs & Mobile Menu */}
         <div className="flex items-center gap-2">
           <SmartLink
             href={portfolioData.links.resumePdf}
-            placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
             className="interactive-quiet hidden sm:inline-flex items-center gap-1 rounded-full border border-accent bg-accent px-3.5 py-1.5 font-mono text-xs font-semibold text-accent-foreground hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>Resume</span>
@@ -149,8 +147,6 @@ export function Navbar() {
           >
             <GitHubIcon className="size-4" />
           </a>
-
-          <ThemeToggle />
 
           {/* Mobile Drawer */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -203,11 +199,8 @@ export function Navbar() {
               <Separator className="my-5" />
 
               <div className="flex flex-col gap-2.5">
-                <ThemeToggle showLabel />
-
                 <SmartLink
                   href={portfolioData.links.resumePdf}
-                  placeholderNote="Add your Resume PDF URL in src/data/portfolio.ts ([INSERT_RESUME_PDF_URL])"
                   className="interactive-quiet inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-accent-foreground hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>Resume</span>

@@ -1,11 +1,10 @@
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeader } from "@/components/sections/section-header";
-import { ClassicalLabs } from "@/components/sections/classical-labs";
 
 /**
  * Compact 3-column horizontal strip for foundational Scikit-Learn &
- * classical ML baselines (`ML-Projects`), paired with on-demand interactive labs.
+ * classical ML baselines (`ML-Projects`).
  */
 export function ClassicalArchive() {
   const { classicalArchive } = portfolioData;
@@ -55,7 +54,6 @@ export function ClassicalArchive() {
           ))}
         </div>
 
-        <ClassicalLabs />
       </div>
     </section>
   );

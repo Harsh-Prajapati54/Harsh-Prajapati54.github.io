@@ -26,7 +26,7 @@ export function Credentials() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Education Card */}
-          <BentoCard className="lg:col-span-6" delay={0.02}>
+          <BentoCard className="lg:col-span-6">
             <div className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
@@ -85,7 +85,7 @@ export function Credentials() {
           </BentoCard>
 
           {/* Certifications & Competitive Coding */}
-          <BentoCard className="lg:col-span-6" delay={0.06}>
+          <BentoCard className="lg:col-span-6">
             <div className="p-6 sm:p-8">
               <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
                 <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">

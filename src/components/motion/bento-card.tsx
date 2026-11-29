@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 interface BentoCardProps {
   children: React.ReactNode;
   className?: string;
-  delay?: number;
   style?: CSSProperties;
 }
 

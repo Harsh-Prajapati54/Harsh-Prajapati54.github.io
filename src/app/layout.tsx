@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll";
-import { ThemeProvider } from "@/components/ui/theme-provider";
-import { ToastProvider } from "@/components/ui/toast-provider";
 import { portfolioData } from "@/data/portfolio";
 import "./globals.css";
 
@@ -25,8 +23,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
-
-const themeInitScript = `(function(){try{var s=localStorage.getItem('theme');var r=document.documentElement;if(s==='light'){r.classList.remove('dark');r.style.colorScheme='light';}else{r.classList.add('dark');r.style.colorScheme='dark';}}catch(e){}})();`;
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -66,10 +62,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0F1110" },
-    { media: "(prefers-color-scheme: light)", color: "#F4EFE6" },
-  ],
+  themeColor: "#0F1110",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -80,18 +74,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`dark ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <ToastProvider>{children}</ToastProvider>
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

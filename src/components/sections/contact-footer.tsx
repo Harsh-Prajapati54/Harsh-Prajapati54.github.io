@@ -11,24 +11,20 @@ import {
 import { isConfiguredValue, portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { SmartLink } from "@/components/ui/smart-link";
-import { useToast } from "@/components/ui/toast-provider";
 
 /**
- * Editorial closing CTA, one-click clipboard email copy with toast
- * confirmation, and minimal portfolio footer.
+ * Editorial closing CTA, one-click clipboard email copy, and minimal footer.
  */
 export function ContactFooter() {
-  const { showToast } = useToast();
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle"
+  );
 
   const email = portfolioData.links.email;
   const emailConfigured = isConfiguredValue(email);
 
   const handleCopyEmail = async () => {
-    if (!emailConfigured) {
-      showToast("Set [INSERT_EMAIL] in src/data/portfolio.ts", "info");
-      return;
-    }
+    if (!emailConfigured) return;
 
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -43,12 +39,11 @@ export function ContactFooter() {
         document.execCommand("copy");
         textarea.remove();
       }
-      setCopied(true);
-      showToast(`Copied ${email} to clipboard`);
-      setTimeout(() => setCopied(false), 2000);
+      setCopyState("copied");
     } catch {
-      showToast(`Email: ${email}`, "info");
+      setCopyState("failed");
     }
+    setTimeout(() => setCopyState("idle"), 2000);
   };
 
   return (
@@ -85,7 +80,6 @@ export function ContactFooter() {
             ) : (
               <SmartLink
                 href={email}
-                placeholderNote="Set [INSERT_EMAIL] in src/data/portfolio.ts"
                 className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="size-4" />
@@ -98,7 +92,7 @@ export function ContactFooter() {
               onClick={handleCopyEmail}
               className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-foreground hover:border-border-strong hover:bg-card-elevated focus-visible:border-border-strong focus-visible:bg-card-elevated cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {copied ? (
+              {copyState === "copied" ? (
                 <>
                   <Check className="size-3.5 text-accent" />
                   <span className="text-accent">Copied</span>
@@ -106,7 +100,9 @@ export function ContactFooter() {
               ) : (
                 <>
                   <Copy className="size-3.5 text-muted-foreground" />
-                  <span>Copy email</span>
+                  <span>
+                    {copyState === "failed" ? "Copy failed" : "Copy email"}
+                  </span>
                 </>
               )}
             </button>
@@ -124,7 +120,6 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.linkedin}
-              placeholderNote="Set [INSERT_LINKEDIN_URL] in src/data/portfolio.ts"
               className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <LinkedInIcon className="size-3.5" />
@@ -134,7 +129,6 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.hashnode}
-              placeholderNote="Set [INSERT_HASHNODE_URL] in src/data/portfolio.ts"
               className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 font-mono text-xs font-medium text-accent hover:border-accent/60 hover:bg-accent-tint focus-visible:border-accent/60 focus-visible:bg-accent-tint cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>Hashnode</span>
@@ -143,7 +137,6 @@ export function ContactFooter() {
 
             <SmartLink
               href={portfolioData.links.resumePdf}
-              placeholderNote="Set [INSERT_RESUME_PDF_URL] in src/data/portfolio.ts"
               className="interactive-quiet inline-flex h-11 items-center gap-2 rounded-lg border border-accent/45 bg-accent-tint px-4 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FileText className="size-3.5" />
