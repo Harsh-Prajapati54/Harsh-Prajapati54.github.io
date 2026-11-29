@@ -29,7 +29,7 @@ export function DemoFallback({
     >
       <div>
         <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-          Interactive Simulation
+          Demo
         </div>
         <h4 className="mt-1.5 text-sm font-semibold text-foreground">
           {title}
@@ -39,7 +39,7 @@ export function DemoFallback({
         </p>
       </div>
       <div className="mt-4 rounded-lg border border-dashed border-border-strong bg-background/60 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-        Loading interactive visualization module...
+        Loading the demo…
       </div>
     </div>
   );

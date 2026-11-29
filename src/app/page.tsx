@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
-import { FlagshipBento } from "@/components/sections/flagship-bento";
+import { ViewTransition } from "react";
+import { Gallery } from "@/components/work/gallery";
 import { CurrentResearch } from "@/components/sections/current-research";
 import { ClassicalArchive } from "@/components/sections/classical-archive";
 import { StackPhilosophy } from "@/components/sections/stack-philosophy";
@@ -28,9 +29,14 @@ export default function HomePage() {
         githubUrl={portfolioData.links.github}
       />
 
+      <ViewTransition
+        enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+        exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+        default="none"
+      >
       <main className="flex-1">
         <Hero />
-        <FlagshipBento />
+        <Gallery />
         <CurrentResearch />
         <ClassicalArchive />
         <HowIBuild />
@@ -38,6 +44,7 @@ export default function HomePage() {
         {writingReady ? <Writing /> : null}
         <Credentials />
       </main>
+      </ViewTransition>
 
       <ContactFooter />
     </div>

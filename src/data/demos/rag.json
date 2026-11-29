@@ -1,0 +1,62 @@
+{
+  "real": false,
+  "source": "Illustration. Replace with one real query: the BM25 and dense rankings (top 25 each), FlashRank scores and the final answer from Ask My Paper, then set real to true.",
+  "query": "Why does the retriever fuse BM25 and dense results with RRF?",
+  "k": 60,
+  "chunks": {
+    "c3": "RRF combines ranked lists using only each document's rank, so BM25 and cosine scores never need normalising.",
+    "c7": "Dense retrieval embeds the question with nomic-embed-text and searches Qdrant by cosine similarity.",
+    "c11": "BM25 rewards exact term overlap, which helps with acronyms and rare technical terms.",
+    "c14": "Each list contributes 1 / (k + rank); k = 60 damps the gap between first and second place.",
+    "c19": "FlashRank re-scores the fused pool with a cross-encoder before the prompt is built.",
+    "c22": "Chunks are 1,000 characters with 200 characters of overlap.",
+    "c25": "Dense search can miss exact phrases that keyword search finds immediately.",
+    "c30": "Only the top six reranked chunks reach the language model."
+  },
+  "bm25": [
+    "c11",
+    "c3",
+    "c14",
+    "c25",
+    "c22"
+  ],
+  "dense": [
+    "c3",
+    "c7",
+    "c19",
+    "c14",
+    "c30"
+  ],
+  "flashrank": {
+    "c3": 0.94,
+    "c14": 0.88,
+    "c11": 0.71,
+    "c7": 0.63,
+    "c25": 0.58,
+    "c19": 0.41,
+    "c30": 0.37,
+    "c22": 0.12
+  },
+  "topK": 6,
+  "answer": [
+    {
+      "text": "Because RRF needs only ranks, it merges BM25 and dense lists without normalising their scores.",
+      "cites": [
+        "c3"
+      ]
+    },
+    {
+      "text": "Each list adds 1/(k + rank) with k = 60, so a chunk ranked well by both retrievers rises to the top.",
+      "cites": [
+        "c14"
+      ]
+    },
+    {
+      "text": "BM25 catches exact terms that dense search can miss.",
+      "cites": [
+        "c11",
+        "c25"
+      ]
+    }
+  ]
+}

@@ -51,13 +51,20 @@ export interface ProjectChart {
   items: ChartDatum[];
 }
 
+export type DemoId = "rag" | "softmax" | "gradcam";
+
 export interface FlagshipProject {
   id: string;
   title: string;
   shortTitle: string;
   category: string;
-  status: WorkStatus;
+  /** Omitted when the status is not known. */
+  status?: WorkStatus;
   layout: "wide" | "standard";
+  /** Interactive demo shown on the case-study page. */
+  demo?: DemoId;
+  /** The repository exists but is private (no link is shown). */
+  privateRepo?: boolean;
   metricBadge: string;
   metricSublabel?: string;
   summary: string;
@@ -69,7 +76,7 @@ export interface FlagshipProject {
     engineeringDecisions: string[];
     benchmarks: BenchmarkSpec[];
     chart?: ProjectChart;
-    computeProfile: string;
+    computeProfile?: string;
   };
 }
 
@@ -252,6 +259,7 @@ export const portfolioData: PortfolioData = {
   flagshipProjects: [
     {
       id: "gpt-from-scratch",
+      demo: "softmax",
       title: "GPT-Style Large Language Model from Scratch",
       shortTitle: "GPT-Style LLM (From Scratch)",
       category: "LLMs · PyTorch Internals",
@@ -340,6 +348,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "med-x",
+      demo: "gradcam",
       title: "Med-X (Medical-X): Multi-Label Chest X-Ray Classification",
       shortTitle: "Med-X · Multi-Label Clinical AI",
       category: "Medical Computer Vision · Clinical AI",
@@ -449,6 +458,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "ask-my-paper",
+      demo: "rag",
       title: "Ask My Paper — Local & Hybrid RAG Q&A Engine",
       shortTitle: "Ask My Paper (Hybrid RAG)",
       category: "RAG · Retrieval Systems",
@@ -687,6 +697,96 @@ export const portfolioData: PortfolioData = {
         computeProfile: "Python · OpenCV · Ultralytics YOLO edge inference",
       },
     },
+    {
+      id: "verity",
+      title: "Verity — Multi-Agent RAG over SEC Filings",
+      shortTitle: "Verity",
+      category: "Multi-Agent RAG",
+      status: "in-progress",
+      layout: "standard",
+      privateRepo: true,
+      metricBadge: "Numeric verifier vs XBRL",
+      summary:
+        "Multi-agent RAG for SEC 10-K and 10-Q analysis. LangGraph orchestrates the agents, Docling parses filings, ColPali/ColQwen2 handle visual retrieval, and a numeric verifier agent checks the LLM's numbers against XBRL data.",
+      stack: ["LangGraph", "Docling", "ColPali", "ColQwen2", "XBRL"],
+      links: [],
+      deepDive: {
+        overview:
+          "Multi-agent RAG for SEC 10-K and 10-Q analysis, with a numeric verifier agent that cross-checks the numbers in LLM outputs against XBRL data.",
+        pipeline: [
+          { stage: "01 · Parsing", component: "Docling", detail: "Parses 10-K and 10-Q filings." },
+          { stage: "02 · Visual retrieval", component: "ColPali / ColQwen2", detail: "Retrieves filing pages visually." },
+          { stage: "03 · Orchestration", component: "LangGraph", detail: "Runs the agents in order." },
+          { stage: "04 · Verification", component: "Numeric verifier agent", detail: "Cross-checks figures in the LLM's answer against XBRL data." },
+        ],
+        engineeringDecisions: [],
+        benchmarks: [],
+      },
+    },
+    {
+      id: "numpy-from-scratch",
+      title: "Classic ML from Scratch in NumPy",
+      shortTitle: "NumPy from scratch",
+      category: "Classic ML",
+      layout: "standard",
+      privateRepo: true,
+      metricBadge: "Validated against known parameters",
+      summary:
+        "Linear regression with gradient descent, validated against a known slope and intercept.",
+      stack: ["Python", "NumPy"],
+      links: [],
+      deepDive: {
+        overview:
+          "Linear regression trained with gradient descent in NumPy, validated against a known slope and intercept.",
+        pipeline: [],
+        engineeringDecisions: [],
+        benchmarks: [],
+      },
+    },
+    {
+      id: "instagram-autoposter",
+      title: "Instagram Autoposter — Handwritten Study-Note Carousels",
+      shortTitle: "Instagram autoposter",
+      category: "Automation",
+      layout: "standard",
+      privateRepo: true,
+      metricBadge: "Runs daily",
+      summary:
+        "Generates carousel posts with Groq, renders them as handwritten study notes with Pillow, runs daily on GitHub Actions and delivers through Google Drive.",
+      stack: ["Python", "Groq API", "Pillow", "GitHub Actions", "Google Drive"],
+      links: [],
+      deepDive: {
+        overview:
+          "Carousel posts in a handwritten study-notes style, generated and delivered every day without manual steps.",
+        pipeline: [
+          { stage: "01 · Generate", component: "Groq", detail: "Generates the carousel content." },
+          { stage: "02 · Render", component: "Pillow", detail: "Renders each slide in a handwritten study-notes style." },
+          { stage: "03 · Schedule", component: "GitHub Actions", detail: "Runs the pipeline daily." },
+          { stage: "04 · Deliver", component: "Google Drive", detail: "Delivers the finished slides." },
+        ],
+        engineeringDecisions: [],
+        benchmarks: [],
+      },
+    },
+    {
+      id: "rl-benchmarking",
+      title: "RL Benchmarking — DQN vs PPO",
+      shortTitle: "RL benchmarking",
+      category: "Reinforcement Learning",
+      layout: "standard",
+      metricBadge: "CartPole, LunarLander, Atari",
+      summary:
+        "DQN vs PPO on CartPole, LunarLander and Atari with Stable-Baselines3, tracked in Weights & Biases.",
+      stack: ["Stable-Baselines3", "Weights & Biases", "Python"],
+      links: [],
+      deepDive: {
+        overview:
+          "A comparison of DQN and PPO on CartPole, LunarLander and Atari with Stable-Baselines3, with runs tracked in Weights & Biases.",
+        pipeline: [],
+        engineeringDecisions: [],
+        benchmarks: [],
+      },
+    },
   ],
   currentResearch: {
     sectionLabel: "02 / Current Research & Exploration",
@@ -748,6 +848,9 @@ export const portfolioData: PortfolioData = {
           "Ultralytics YOLO",
           "Qdrant",
           "Docling",
+          "LangGraph",
+          "Stable-Baselines3",
+          "Pillow",
           "Scikit-Learn",
           "Pandas",
           "NumPy",
@@ -761,6 +864,7 @@ export const portfolioData: PortfolioData = {
           "Docker",
           "Streamlit",
           "Git",
+          "GitHub Actions",
           "Lightning AI",
           "Modal",
         ],
@@ -895,3 +999,24 @@ export const writingReady = portfolioData.writing.articles.some((article) =>
 export const visibleNavLinks = portfolioData.navLinks.filter(
   (link) => link.href !== "#writing" || writingReady
 );
+
+/** Gallery order: flagship first, then the projects with demos. */
+const GALLERY_ORDER = [
+  "gpt-from-scratch",
+  "ask-my-paper",
+  "med-x",
+  "verity",
+  "numpy-from-scratch",
+  "instagram-autoposter",
+  "rl-benchmarking",
+  "mnli-embeddings",
+  "focus-supervisor",
+];
+
+export const galleryProjects: FlagshipProject[] = GALLERY_ORDER.map((id) =>
+  portfolioData.flagshipProjects.find((project) => project.id === id)
+).filter((project): project is FlagshipProject => Boolean(project));
+
+export function getProject(slug: string): FlagshipProject | undefined {
+  return portfolioData.flagshipProjects.find((project) => project.id === slug);
+}

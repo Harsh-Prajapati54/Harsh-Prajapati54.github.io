@@ -20,7 +20,13 @@ const ink = (alpha: number) => `rgba(233, 238, 242, ${alpha})`;
  * Renders the 1200x630 social preview card in the site palette: Night Lab
  * background, Frost text and lines, Signal Amber only on the measured figure.
  */
-export function renderSocialCardImage() {
+export interface SocialCardOptions {
+  title?: string;
+  subtitle?: string;
+  kicker?: string;
+}
+
+export function renderSocialCardImage(options: SocialCardOptions = {}) {
   const keyStats = [
     { value: "0.851", label: "NIH Macro AUROC" },
     { value: "112,120", label: "Clinical X-Rays" },
@@ -96,7 +102,7 @@ export function renderSocialCardImage() {
               color: ink(0.85),
             }}
           >
-            First-Principles PyTorch Systems
+            {options.kicker ?? "First-Principles PyTorch Systems"}
           </div>
         </div>
 
@@ -125,7 +131,8 @@ export function renderSocialCardImage() {
               color: INK,
             }}
           >
-            {`${portfolioData.profile.heroHeadlineLead} ${portfolioData.profile.heroHeadlineEmphasis}`}
+            {options.title ??
+              `${portfolioData.profile.heroHeadlineLead} ${portfolioData.profile.heroHeadlineEmphasis}`}
           </div>
           <div
             style={{
@@ -134,8 +141,8 @@ export function renderSocialCardImage() {
               color: ink(0.74),
             }}
           >
-            Custom GPT pretraining pipelines, multi-label clinical vision, and
-            hybrid RAG architectures engineered from scratch.
+            {options.subtitle ??
+              "Custom GPT pretraining pipelines, multi-label clinical vision, and hybrid RAG architectures engineered from scratch."}
           </div>
         </div>
 

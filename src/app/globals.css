@@ -110,11 +110,164 @@
   }
 }
 
-/* Quiet interactive baseline: colour and border feedback on hover, focus and press */
+/* Quiet interactive baseline: colour and border feedback on hover and focus,
+   a small press scale on click (deliberate press, quick release). */
 .interactive-quiet {
-  transition-property: color, background-color, border-color, opacity, text-decoration-color;
+  transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease-out);
+}
+
+button.interactive-quiet:active,
+a.interactive-quiet:active {
+  transform: scale(0.97);
+}
+
+/* Link underline that draws in from the left and leaves to the right. */
+.link-draw {
+  position: relative;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.link-draw:focus-visible::after,
+.group:focus-visible .link-draw::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-draw:hover::after,
+  .group:hover .link-draw::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Projects gallery: a stack by default (touch, narrow, reduced motion, no JS). */
+.gallery-track {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .gallery-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-track {
+    padding: 0 2rem;
+  }
+}
+
+/* Desktop with a fine pointer: pinned horizontal track. The js class is set
+   before first paint, so this layout never shifts when the script arrives. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.js .gallery-wrapper {
+    height: calc(
+      100vh - 4rem +
+        var(
+          --gallery-distance,
+          calc(var(--slides) * (min(64vw, 760px) + 24px) - 100vw + 4rem)
+        )
+    );
+  }
+
+  html.js .gallery-pin {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    height: calc(100vh - 4rem);
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+
+  html.js .gallery-track {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    gap: 24px;
+    margin: 0;
+    padding-left: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+    padding-right: 2rem;
+  }
+
+  html.js .gallery-slide {
+    flex: 0 0 min(64vw, 760px);
+    height: min(72vh, 640px);
+  }
+
+  html.js .gallery-progress {
+    display: flex;
+  }
+}
+
+/* Route transitions (React ViewTransition). Card frame -> case-study header. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    var(--dur-fast) var(--ease-out) both vt-fade reverse,
+    var(--dur-base) var(--ease-in-out) both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    var(--dur-base) var(--ease-out) var(--dur-fast) both vt-fade,
+    var(--dur-base) var(--ease-in-out) both vt-slide;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset) 0;
+  }
 }
 
 /*
@@ -207,7 +360,20 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 
-  .nav-indicator {
+  .nav-indicator,
+  .link-draw::after {
     transition: none !important;
+  }
+
+  button.interactive-quiet:active,
+  a.interactive-quiet:active {
+    transform: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

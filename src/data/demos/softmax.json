@@ -1,0 +1,39 @@
+{
+  "real": false,
+  "source": "Illustration: a fixed example of next-token logits. Replace with logits from your GPT for one context and set real to true.",
+  "context": "The model predicts the next",
+  "logits": [
+    {
+      "token": " token",
+      "logit": 5.1
+    },
+    {
+      "token": " word",
+      "logit": 4.3
+    },
+    {
+      "token": " step",
+      "logit": 3.2
+    },
+    {
+      "token": " character",
+      "logit": 2.6
+    },
+    {
+      "token": " value",
+      "logit": 2.1
+    },
+    {
+      "token": " sentence",
+      "logit": 1.7
+    },
+    {
+      "token": " state",
+      "logit": 1.2
+    },
+    {
+      "token": " layer",
+      "logit": 0.6
+    }
+  ]
+}
