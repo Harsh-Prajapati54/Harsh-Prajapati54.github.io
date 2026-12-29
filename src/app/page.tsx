@@ -1,52 +1,30 @@
-import { Navbar } from "@/components/sections/navbar";
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
-import { ViewTransition } from "react";
-import { Gallery } from "@/components/work/gallery";
-import { CurrentResearch } from "@/components/sections/current-research";
-import { ClassicalArchive } from "@/components/sections/classical-archive";
-import { StackPhilosophy } from "@/components/sections/stack-philosophy";
-import { HowIBuild } from "@/components/story/how-i-build";
-import { Writing } from "@/components/sections/writing";
-import { Credentials } from "@/components/sections/credentials";
-import { portfolioData, visibleNavLinks, writingReady } from "@/data/portfolio";
-import { ContactFooter } from "@/components/sections/contact-footer";
+import { MoreProjects } from "@/components/sections/more-projects";
+import { OpenSource } from "@/components/sections/open-source";
+import { SiteHeader } from "@/components/sections/site-header";
+import { Work } from "@/components/sections/work";
+import { buttonStyles } from "@/components/links";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div id="top">
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-accent-foreground"
+        className={`${buttonStyles.primary} sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:inline-flex focus:px-5`}
       >
-        Skip to selected systems
+        Skip to my work
       </a>
-
-      <Navbar
-        links={visibleNavLinks}
-        name={portfolioData.profile.name}
-        monogram={portfolioData.profile.monogram}
-        resumeUrl={portfolioData.links.resumePdf}
-        githubUrl={portfolioData.links.github}
-      />
-
-      <ViewTransition
-        enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
-        exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
-        default="none"
-      >
-      <main className="flex-1">
+      <SiteHeader />
+      <main>
         <Hero />
-        <Gallery />
-        <CurrentResearch />
-        <ClassicalArchive />
-        <HowIBuild />
-        <StackPhilosophy />
-        {writingReady ? <Writing /> : null}
-        <Credentials />
+        <Work />
+        <MoreProjects />
+        <OpenSource />
+        <About />
       </main>
-      </ViewTransition>
-
-      <ContactFooter />
+      <Contact />
     </div>
   );
 }

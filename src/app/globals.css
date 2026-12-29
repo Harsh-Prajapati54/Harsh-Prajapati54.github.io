@@ -1,379 +1,133 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-elevated: var(--card-elevated);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-tint: var(--accent-tint);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
 /*
- * Palette: exactly three colours. Every other value is one of these, or a tint
- * made by opacity or by mixing two of them. No shadows, blur or gradients.
- *   Night Lab     #0B1B2B  base, ~60%
- *   Frost         #E9EEF2  text, lines, diagrams, ~30%
- *   Signal Amber  #FFB020  only what moves, is active or is being measured
- * Contrast on Night Lab: Frost 14.9:1, Amber 9.5:1, Frost 70% 7.8:1 (floor for text).
- *
- * Motion tokens: three curves and three durations, shared with GSAP via
- * src/lib/motion/tokens.ts. No default "ease" or "linear".
+ * Concrete: three colours only. Every other value is a mix of these three.
+ *   Concrete      #E7E8E6  page background
+ *   Graphite      #23282C  text, primary button, code tiles
+ *   Burnt orange  #A83E00  links, focus rings, status bar, selected cells
  */
 :root {
-  color-scheme: dark;
-  --radius: 0.75rem;
+  color-scheme: light;
 
-  --night: #0b1b2b;
-  --frost: #e9eef2;
-  --amber: #ffb020;
+  --concrete: #e7e8e6;
+  --graphite: #23282c;
+  --orange: #a83e00;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-draw: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 120ms;
-  --dur-base: 240ms;
-  --dur-slow: 520ms;
+  --text-2: #5a5e60;
+  --line: #c4c5c5;
+  --surface: #dbdcdb;
 
-  --background: var(--night);
-  --foreground: var(--frost);
-  --card: color-mix(in srgb, var(--frost) 4%, var(--night));
-  --card-elevated: color-mix(in srgb, var(--frost) 7%, var(--night));
-  --card-foreground: var(--frost);
-  --popover: color-mix(in srgb, var(--frost) 6%, var(--night));
-  --popover-foreground: var(--frost);
-  --primary: var(--frost);
-  --primary-foreground: var(--night);
-  --secondary: color-mix(in srgb, var(--frost) 7%, var(--night));
-  --secondary-foreground: var(--frost);
-  --muted: color-mix(in srgb, var(--frost) 7%, var(--night));
-  /* secondary text: 78% Frost (9.3:1 on base); never below 70% for text */
-  --muted-foreground: color-mix(in srgb, var(--frost) 78%, var(--night));
-  --accent: var(--amber);
-  --accent-foreground: var(--night);
-  --accent-tint: color-mix(in srgb, var(--amber) 14%, var(--night));
-  --border: color-mix(in srgb, var(--frost) 14%, transparent);
-  --border-strong: color-mix(in srgb, var(--frost) 28%, transparent);
-  --input: color-mix(in srgb, var(--frost) 16%, transparent);
-  --ring: var(--amber);
+  --code-keyword: #d1ac96;
+  --code-comment: #a2a5a5;
+  --code-gutter: #7b7e80;
+  --code-tabbar: #33373b;
+}
+
+/* The default palette is cleared, so no other colour can be used by accident. */
+@theme inline {
+  --color-*: initial;
+  --color-concrete: var(--concrete);
+  --color-graphite: var(--graphite);
+  --color-orange: var(--orange);
+  --color-muted: var(--text-2);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-comment: var(--code-comment);
+  --color-code-gutter: var(--code-gutter);
+  --color-code-tabbar: var(--code-tabbar);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Consolas, monospace;
+
+  --radius-control: 4px;
+  --radius-panel: 6px;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring;
-  }
-
   html {
-    scroll-padding-top: 5.5rem;
-    background-color: var(--background);
-    color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    background: var(--concrete);
+    color: var(--graphite);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--orange);
+    color: var(--concrete);
   }
 }
 
-/* Quiet interactive baseline: colour and border feedback on hover and focus,
-   a small press scale on click (deliberate press, quick release). */
-.interactive-quiet {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: var(--ease-out);
-}
+/* 1120px of content plus the page gutters. */
+@utility container-page {
+  width: 100%;
+  max-width: 1168px;
+  margin-inline: auto;
+  padding-inline: 24px;
 
-button.interactive-quiet:active,
-a.interactive-quiet:active {
-  transform: scale(0.97);
-}
-
-/* Link underline that draws in from the left and leaves to the right. */
-.link-draw {
-  position: relative;
-}
-
-.link-draw::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -3px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.link-draw:focus-visible::after,
-.group:focus-visible .link-draw::after {
-  transform: scaleX(1);
-  transform-origin: left center;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .link-draw:hover::after,
-  .group:hover .link-draw::after {
-    transform: scaleX(1);
-    transform-origin: left center;
+  @media (width < 40rem) {
+    padding-inline: 20px;
   }
 }
 
-/* Projects gallery: a stack by default (touch, narrow, reduced motion, no JS). */
-.gallery-track {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-  list-style: none;
+/* Body text stays under 68 characters a line. */
+@utility measure {
+  max-width: 31em;
 }
 
-@media (min-width: 640px) {
-  .gallery-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0 1.5rem;
+/* Hover and focus colours. The outline is left out, so focus rings show at once. */
+@utility transition-hover {
+  transition: 120ms ease-out;
+  transition-property: color, background-color, border-color;
+}
+
+@utility link {
+  color: var(--orange);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 120ms ease-out;
+
+  &:hover {
+    color: var(--graphite);
   }
 }
 
-@media (min-width: 1024px) {
-  .gallery-track {
-    padding: 0 2rem;
+/* Focus ring for the dark tiles and the orange band, where orange is not visible. */
+@utility focus-code {
+  &:focus-visible {
+    outline-color: var(--code-keyword);
   }
 }
 
-/* Desktop with a fine pointer: pinned horizontal track. The js class is set
-   before first paint, so this layout never shifts when the script arrives. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.js .gallery-wrapper {
-    height: calc(
-      100vh - 4rem +
-        var(
-          --gallery-distance,
-          calc(var(--slides) * (min(64vw, 760px) + 24px) - 100vw + 4rem)
-        )
-    );
-  }
-
-  html.js .gallery-pin {
-    position: sticky;
-    top: 4rem;
-    display: flex;
-    height: calc(100vh - 4rem);
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.5rem;
-    overflow: hidden;
-  }
-
-  html.js .gallery-track {
-    display: flex;
-    width: 100%;
-    max-width: none;
-    gap: 24px;
-    margin: 0;
-    padding-left: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
-    padding-right: 2rem;
-  }
-
-  html.js .gallery-slide {
-    flex: 0 0 min(64vw, 760px);
-    height: min(72vh, 640px);
-  }
-
-  html.js .gallery-progress {
-    display: flex;
+@utility focus-concrete {
+  &:focus-visible {
+    outline-color: var(--concrete);
   }
 }
 
-/* Route transitions (React ViewTransition). Card frame -> case-study header. */
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-group(.morph) {
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease-in-out);
-}
-
-::view-transition-old(.nav-forward),
-::view-transition-old(.nav-back) {
-  animation:
-    var(--dur-fast) var(--ease-out) both vt-fade reverse,
-    var(--dur-base) var(--ease-in-out) both vt-slide reverse;
-}
-
-::view-transition-new(.nav-forward),
-::view-transition-new(.nav-back) {
-  animation:
-    var(--dur-base) var(--ease-out) var(--dur-fast) both vt-fade,
-    var(--dur-base) var(--ease-in-out) both vt-slide;
-}
-
-::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
-}
-::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
-}
-::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
-}
-::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
-}
-
-@keyframes vt-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-slide {
-  from {
-    translate: var(--slide-offset) 0;
-  }
-}
-
-/*
- * Hero: static attention-matrix grid (fallback for the WebGL scene, identical
- * geometry: 32px cells, 1px Frost lines, lower triangle = the causal mask).
- */
-.hero-scene {
-  container-type: size;
-}
-
-.hero-grid-fallback {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--frost) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--frost) 7%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-  /* Keep cells where column <= row: a 45° cut from the top-left corner. */
-  mask-image: linear-gradient(225deg, transparent calc(100cqw / 1.41421), #000 0);
-  transition: opacity var(--dur-slow) var(--ease-out);
-}
-
-.hero-grid-fallback[data-hidden] {
-  opacity: 0;
-}
-
-/*
- * Tagline: hidden during the intro while it is generated. If the generator
- * never starts (no JS, slow device), the plain text fades in at 2.4s.
- */
-html.intro .hero-tagline-text {
-  animation: tagline-fallback var(--dur-base) var(--ease-out) 2.4s both;
-}
-
-.hero-tagline[data-generating] .hero-tagline-text {
-  animation: none;
-  opacity: 0;
-}
-
-@keyframes tagline-fallback {
-  from {
-    opacity: 0;
-  }
-}
-
-/* How I build: the static stack is the default; the pinned story replaces it. */
-[data-story-mode="motion"] [data-story-static] {
-  display: none;
-}
-
-.story-track {
-  height: 280vh;
-}
-
-@media (min-width: 1024px) {
-  .story-track {
-    height: 310vh;
-  }
-
-  .story-panel {
-    min-height: calc(100vh - 4rem);
-  }
-}
-
-/* Nav indicator: glides between links (state transition), jumps on first placement */
-.nav-indicator[data-glide="true"] {
-  transition:
-    transform var(--dur-base) var(--ease-in-out),
-    opacity var(--dur-fast) var(--ease-out);
-}
-
-/* Lenis (desktop only; removed for touch and reduced motion) */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  .nav-indicator,
-  .link-draw::after {
-    transition: none !important;
-  }
-
-  button.interactive-quiet:active,
-  a.interactive-quiet:active {
-    transform: none;
-  }
-
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
+@utility code-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-ligatures: none;
 }

@@ -1,15 +1,10 @@
-import { renderSocialCardImage } from "@/lib/social-card";
+import { portfolio } from "@/data/portfolio";
+import { renderSocialCard, socialCardSize } from "@/lib/social-card";
 
-export const alt =
-  "Harsh Prajapati — AI/ML Engineer & Deep Learning Researcher";
-
-export const size = {
-  width: 1200,
-  height: 630,
-};
-
+export const alt = portfolio.title;
+export const size = socialCardSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return renderSocialCardImage();
+  return renderSocialCard();
 }

@@ -1,91 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
-import { MotionEngine } from "@/components/motion/motion-engine";
-import { portfolioData } from "@/data/portfolio";
-import { INTRO_SESSION_KEY } from "@/lib/motion/tokens";
+import { Archivo, JetBrains_Mono } from "next/font/google";
+import { portfolio } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-// Mono is only used for small labels below the fold of the LCP headline, so it
-// is not preloaded and does not compete with the headline font.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
-  display: "swap",
-  preload: false,
 });
-
-// Runs before first paint: the intro plays once per session, never with
-// reduced motion. Everything stays readable if this never runs.
-const introScript = `(function(){try{document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('${INTRO_SESSION_KEY}'))return;document.documentElement.classList.add('intro')}catch(e){}})();`;
-
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${portfolioData.profile.name} — AI/ML Engineer & Deep Learning Researcher`,
-  description:
-    "AI/ML Engineer building neural networks, autoregressive language models, multi-label clinical imaging (0.851 AUROC), and hybrid RAG systems from first principles in PyTorch.",
-  keywords: [
-    "Harsh Prajapati",
-    "AI/ML Engineer",
-    "Deep Learning Researcher",
-    "PyTorch",
-    "Large Language Models",
-    "Medical Computer Vision",
-    "NIH ChestX-ray14",
-    "Hybrid RAG",
-    "UVPCE",
-  ],
-  authors: [{ name: portfolioData.profile.name }],
+  title: portfolio.title,
+  description: portfolio.description,
+  authors: [{ name: portfolio.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${portfolioData.profile.name} — AI/ML Engineer & Deep Learning Researcher`,
-    description: portfolioData.profile.heroSubheadline,
+    title: portfolio.title,
+    description: portfolio.description,
+    url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolioData.profile.name} — AI/ML Engineer & Deep Learning Researcher`,
-    description: portfolioData.profile.heroSubheadline,
+    title: portfolio.title,
+    description: portfolio.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1B2B",
-  colorScheme: "dark",
+  themeColor: "#E7E8E6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        {children}
-        <MotionEngine />
-      </body>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
